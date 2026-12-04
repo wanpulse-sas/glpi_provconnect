@@ -3,7 +3,7 @@
     <name>proVconnect</name>
     <key>provconnect</key>
     <state>stable</state>
-    <logo>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/96a55ba1bb2208bb1613ef88aafb3680027d7c06/provconnect/logo.png</logo>
+    <logo>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/781ee199b66f2c8909f5f5cb8563b75bf17611b7/provconnect/logo.png</logo>
     <description>
         <short>
             <en>Associate ProvConnect devices with GLPI computers and manage monitoring tickets.</en>
@@ -17,7 +17,7 @@
     <homepage>https://github.com/wanpulse-sas/glpi_provconnect</homepage>
     <download>https://github.com/wanpulse-sas/glpi_provconnect/releases</download>
     <issues>https://github.com/wanpulse-sas/glpi_provconnect/issues</issues>
-    <readme>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/96a55ba1bb2208bb1613ef88aafb3680027d7c06/README.md</readme>
+    <readme>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/781ee199b66f2c8909f5f5cb8563b75bf17611b7/README.md</readme>
     <authors><author>Wanpulse SAS</author></authors>
     <versions>
         <version>
