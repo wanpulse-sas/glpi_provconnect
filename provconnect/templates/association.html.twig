@@ -1,0 +1,9 @@
+<section class="card-body border-top" aria-label="{{ __('ProvConnect association', 'provconnect') }}">
+    <h2 class="h3">{{ __('ProvConnect association', 'provconnect') }}</h2>
+    <p>{% if url %}{% include '@provconnect/association_link.html.twig' with {'url': url} only %}{% else %}{{ message }}{% endif %}</p>
+    {% if link %}
+        <p>{{ __('Agent identifier:', 'provconnect') }} <code>{{ link.agent_identifier }}</code></p>
+    {% elseif has_legacy %}
+        <p>{{ __('A legacy identifier exists. Run automatic matching to verify its manager association.', 'provconnect') }}</p>
+    {% endif %}
+</section>

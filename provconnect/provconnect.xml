@@ -2,45 +2,31 @@
 <root>
     <name>proVconnect</name>
     <key>provconnect</key>
-    <state>alpha</state>
-    <logo>https://raw.githubusercontent.com/Wanpulse/glpi_provconnect/master/provconnect/logo.png</logo>
+    <state>stable</state>
+    <logo>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/96a55ba1bb2208bb1613ef88aafb3680027d7c06/provconnect/logo.png</logo>
     <description>
         <short>
-            <fr><![CDATA[proVconnect.<br />Ce plugin vous permet de lier le logiciel proVconnect à GLPI.]]></fr>
-            <en><![CDATA[proVconnect.<br />This plugin enables you to link proVconnect software to GLPI.]]></en>
+            <en>Associate ProvConnect devices with GLPI computers and manage monitoring tickets.</en>
+            <fr>Associez les appareils ProvConnect aux ordinateurs GLPI et gérez les tickets de supervision.</fr>
         </short>
         <long>
-            <fr><![CDATA[proVconnect.<br />Ce plugin vous permet de lier le logiciel proVconnect à GLPI.]]></fr>
-            <en><![CDATA[proVconnect.<br />This plugin enables you to link proVconnect software to GLPI.]]></en>
+            <en>HTTPS webhook connection, initial device inventory, manual associations and monitoring incident tickets managed from GLPI.</en>
+            <fr>Connexion par webhook HTTPS, inventaire initial des appareils, associations manuelles et tickets de supervision gérés depuis GLPI.</fr>
         </long>
     </description>
-    <homepage>https://github.com/Wanpulse/glpi_provconnect</homepage>
-    <download>https://github.com/Wanpulse/glpi_provconnect/releases</download>
-    <issues>https://github.com/Wanpulse/glpi_provconnect/issues</issues>
-    <!-- <readme>https://github.com/Wanpulse/glpi_provconnect/master/README.md</readme> -->
-    <authors>
-        <author>Wanpulse SAS</author>
-    </authors>
+    <homepage>https://github.com/wanpulse-sas/glpi_provconnect</homepage>
+    <download>https://github.com/wanpulse-sas/glpi_provconnect/releases</download>
+    <issues>https://github.com/wanpulse-sas/glpi_provconnect/issues</issues>
+    <readme>https://raw.githubusercontent.com/wanpulse-sas/glpi_provconnect/96a55ba1bb2208bb1613ef88aafb3680027d7c06/README.md</readme>
+    <authors><author>Wanpulse SAS</author></authors>
     <versions>
         <version>
-            <num>0.0.1</num>
-            <compatibility>~10.0</compatibility>
-            <download_url>https://github.com/Wanpulse/glpi_provconnect/releases/download/0.0.1/glpi-provconnect-0.0.1.zip</download_url>
+            <num>1.0.0</num>
+            <compatibility>&gt;=10.0.28 &lt;13.0.0</compatibility>
+            <download_url>https://github.com/wanpulse-sas/glpi_provconnect/releases/download/1.0.0/glpi-provconnect-1.0.0.tar.gz</download_url>
         </version>
     </versions>
-    <langs>
-        <lang>en_GB</lang>
-        <lang>fr_FR</lang>
-    </langs>
-    <license><![CDATA[MIT]]></license>
-    <tags>
-        <fr>
-            <tag>Inventaire</tag>
-            <tag>Gestion</tag>
-        </fr>
-        <en>
-            <tag>Inventory</tag>
-            <tag>Management</tag>
-        </en>
-    </tags>
+    <langs><lang>en_GB</lang><lang>fr_FR</lang></langs>
+    <license>MIT</license>
+    <tags><en><tag>Inventory</tag><tag>Monitoring</tag></en><fr><tag>Inventaire</tag><tag>Supervision</tag></fr></tags>
 </root>

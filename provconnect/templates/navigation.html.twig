@@ -1,0 +1,16 @@
+<h1 class="mb-3">{{ __('ProvConnect settings', 'provconnect') }}</h1>
+<nav aria-label="{{ __('ProvConnect settings sections', 'provconnect') }}" class="mb-4">
+    <ul class="nav nav-tabs flex-wrap">
+        {% set sections = [
+            {key: 'connection', url: 'config.php?tab=connection', label: __('Connection & synchronization', 'provconnect')},
+            {key: 'inventory', url: 'config.php?tab=inventory', label: __('Inventory synchronization', 'provconnect')},
+            {key: 'monitoring', url: 'monitoring.php', label: __('Monitoring tickets', 'provconnect')},
+            {key: 'matching', url: 'devices.php', label: __('Device matching', 'provconnect')}
+        ] %}
+        {% for section in sections %}
+            <li class="nav-item">
+                <a class="nav-link {{ active_tab == section.key ? 'active' : '' }}" href="{{ section.url }}"{% if active_tab == section.key %} aria-current="page"{% endif %}>{{ section.label }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

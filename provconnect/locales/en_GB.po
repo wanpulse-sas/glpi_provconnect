@@ -1,0 +1,677 @@
+msgid ""
+msgstr "Project-Id-Version: provconnect 1.0.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en_GB\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ". Only computers directly in this entity are matched. Change the active entity in GLPI to work with another entity."
+msgstr ". Only computers directly in this entity are matched. Change the active entity in GLPI to work with another entity."
+
+msgid "A legacy identifier exists. Run automatic matching to verify its manager association."
+msgstr "A legacy identifier exists. Run automatic matching to verify its manager association."
+
+msgid "A valid HTTPS Manager URL is required."
+msgstr "A valid HTTPS Manager URL is required."
+
+msgid "A webhook operation is already running. Try again shortly."
+msgstr "A webhook operation is already running. Try again shortly."
+
+msgid "API endpoint not found. Enter the manager base URL without /api."
+msgstr "API endpoint not found. Enter the manager base URL without /api."
+
+msgid "API key status"
+msgstr "API key status"
+
+msgid "Access denied. Check the account permissions and API access policy."
+msgstr "Access denied. Check the account permissions and API access policy."
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Agent identifier"
+msgstr "Agent identifier"
+
+msgid "Agent identifier:"
+msgstr "Agent identifier:"
+
+msgid "All selected fields are required (AND). MAC addresses are compared with active GLPI network ports; BIOS serial is compared with the GLPI computer serial number. Settings apply to this manager and entity."
+msgstr "All selected fields are required (AND). MAC addresses are compared with active GLPI network ports; BIOS serial is compared with the GLPI computer serial number. Settings apply to this manager and entity."
+
+msgid "All selected identification fields match uniquely."
+msgstr "All selected identification fields match uniquely."
+
+msgid "All statuses"
+msgstr "All statuses"
+
+msgid "Allow automatic matching"
+msgstr "Allow automatic matching"
+
+msgid "Ambiguous"
+msgstr "Ambiguous"
+
+msgid "An earlier selection is active in this entity. Save this rule to use the shared actions."
+msgstr "An earlier selection is active in this entity. Save this rule to use the shared actions."
+
+msgid "Another device matching run is already in progress."
+msgstr "Another device matching run is already in progress."
+
+msgid "Another incremental synchronization is already running."
+msgstr "Another incremental synchronization is already running."
+
+msgid "Another inventory import is running."
+msgstr "Another inventory import is running."
+
+msgid "Another synchronization is updating this computer. Refresh and try again."
+msgstr "Another synchronization is updating this computer. Refresh and try again."
+
+msgid "Association unavailable for the configured manager"
+msgstr "Association unavailable for the configured manager"
+
+msgid "Association was not saved. Check permissions or refresh after concurrent changes."
+msgstr "Association was not saved. Check permissions or refresh after concurrent changes."
+
+msgid "Authentication failed. Check the username and its user API key."
+msgstr "Authentication failed. Check the username and its user API key."
+
+msgid "Automatic identification settings"
+msgstr "Automatic identification settings"
+
+msgid "Automatic identification settings saved. Existing associations are preserved."
+msgstr "Automatic identification settings saved. Existing associations are preserved."
+
+msgid "Automatic matching completed. See each result below."
+msgstr "Automatic matching completed. See each result below."
+
+msgid "Automatic matching is allowed for this device again."
+msgstr "Automatic matching is allowed for this device again."
+
+msgid "Automatically match existing computers"
+msgstr "Automatically match existing computers"
+
+msgid "BIOS serial"
+msgstr "BIOS serial"
+
+msgid "BIOS serial number"
+msgstr "BIOS serial number"
+
+msgid "Choose a computer"
+msgstr "Choose a computer"
+
+msgid "Choose a device"
+msgstr "Choose a device"
+
+msgid "Choose a device and a GLPI computer."
+msgstr "Choose a device and a GLPI computer."
+
+msgid "Choose an existing computer in the active entity."
+msgstr "Choose an existing computer in the active entity."
+
+msgid "Clear searches and filters"
+msgstr "Clear searches and filters"
+
+msgid "Computer identification changed during synchronization."
+msgstr "Computer identification changed during synchronization."
+
+msgid "Computer:"
+msgstr "Computer:"
+
+msgid "Configured inventory entity"
+msgstr "Configured inventory entity"
+
+msgid "Conflict"
+msgstr "Conflict"
+
+msgid "Connection & synchronization"
+msgstr "Connection & synchronization"
+
+msgid "Connection and synchronization"
+msgstr "Connection and synchronization"
+
+msgid "Connection saved and webhook registered."
+msgstr "Connection saved and webhook registered."
+
+msgid "Connection settings and API key removed."
+msgstr "Connection settings and API key removed."
+
+msgid "Connection timed out. Check the server address and network access."
+msgstr "Connection timed out. Check the server address and network access."
+
+msgid "Create a computer when no match exists"
+msgstr "Create a computer when no match exists"
+
+msgid "Create ticket"
+msgstr "Create ticket"
+
+msgid "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
+msgstr "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Device excluded from automatic matching."
+msgstr "Device excluded from automatic matching."
+
+msgid "Device matching"
+msgstr "Device matching"
+
+msgid "Device name (A–Z)"
+msgstr "Device name (A–Z)"
+
+msgid "Device retrieval timed out. No associations were changed."
+msgstr "Device retrieval timed out. No associations were changed."
+
+msgid "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
+msgstr "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
+
+msgid "Device unlinked and excluded from automatic matching."
+msgstr "Device unlinked and excluded from automatic matching."
+
+msgid "Disconnect"
+msgstr "Disconnect"
+
+msgid "Duplicate monitoring identifiers. No tickets were changed."
+msgstr "Duplicate monitoring identifiers. No tickets were changed."
+
+msgid "Enter a reachable HTTPS callback URL and save."
+msgstr "Enter a reachable HTTPS callback URL and save."
+
+msgid "Enter a server base URL without credentials, query parameters or a fragment."
+msgstr "Enter a server base URL without credentials, query parameters or a fragment."
+
+msgid "Enter a valid ProvConnect user API key."
+msgstr "Enter a valid ProvConnect user API key."
+
+msgid "Enter an HTTPS webhook URL reachable from the Manager."
+msgstr "Enter an HTTPS webhook URL reachable from the Manager."
+
+msgid "Enter the API key again when changing the server URL or username."
+msgstr "Enter the API key again when changing the server URL or username."
+
+msgid "Enter the API key for this ProvConnect username."
+msgstr "Enter the API key for this ProvConnect username."
+
+msgid "Enter the ProvConnect username that owns the API key (without a colon)."
+msgstr "Enter the ProvConnect username that owns the API key (without a colon)."
+
+msgid "Enter the manager base URL, without /api. In Docker, use host.docker.internal to reach a manager on the host computer."
+msgstr "Enter the manager base URL, without /api. In Docker, use host.docker.internal to reach a manager on the host computer."
+
+msgid "Entity:"
+msgstr "Entity:"
+
+msgid "Exclude from automatic matching"
+msgstr "Exclude from automatic matching"
+
+msgid "Excluded"
+msgstr "Excluded"
+
+msgid "Excluded from automatic matching."
+msgstr "Excluded from automatic matching."
+
+msgid "Existing agent identifier."
+msgstr "Existing agent identifier."
+
+msgid "Existing association."
+msgstr "Existing association."
+
+msgid "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
+msgstr "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
+
+msgid "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
+msgstr "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
+
+msgid "GLPI computer"
+msgstr "GLPI computer"
+
+msgid "GLPI encryption key support"
+msgstr "GLPI encryption key support"
+
+msgid "GLPI entity:"
+msgstr "GLPI entity:"
+
+msgid "GLPI webhook URL reachable from the Manager"
+msgstr "GLPI webhook URL reachable from the Manager"
+
+msgid "HTTPS URL required"
+msgstr "HTTPS URL required"
+
+msgid "Hostname"
+msgstr "Hostname"
+
+msgid "IP address"
+msgstr "IP address"
+
+msgid "Incident #"
+msgstr "Incident #"
+
+msgid "Incident mapping failed."
+msgstr "Incident mapping failed."
+
+msgid "Incomplete monitoring response. No tickets were changed."
+msgstr "Incomplete monitoring response. No tickets were changed."
+
+msgid "Invalid connection settings."
+msgstr "Invalid connection settings."
+
+msgid "Invalid identification settings."
+msgstr "Invalid identification settings."
+
+msgid "Invalid incremental event. The synchronization checkpoint was preserved."
+msgstr "Invalid incremental event. The synchronization checkpoint was preserved."
+
+msgid "Invalid incremental progress. The synchronization checkpoint was preserved."
+msgstr "Invalid incremental progress. The synchronization checkpoint was preserved."
+
+msgid "Invalid incremental response. The synchronization checkpoint was preserved."
+msgstr "Invalid incremental response. The synchronization checkpoint was preserved."
+
+msgid "Invalid matching status change. Reload the page and try again."
+msgstr "Invalid matching status change. Reload the page and try again."
+
+msgid "Invalid rule selection."
+msgstr "Invalid rule selection."
+
+msgid "Inventory settings saved for the active entity."
+msgstr "Inventory settings saved for the active entity."
+
+msgid "Inventory synchronization"
+msgstr "Inventory synchronization"
+
+msgid "Last successful delivery"
+msgstr "Last successful delivery"
+
+msgid "Leave this field blank to keep the saved key."
+msgstr "Leave this field blank to keep the saved key."
+
+msgid "Link selected devices"
+msgstr "Link selected devices"
+
+msgid "Linked"
+msgstr "Linked"
+
+msgid "Live ProvConnect devices and their GLPI matching results"
+msgstr "Live ProvConnect devices and their GLPI matching results"
+
+msgid "MAC address"
+msgstr "MAC address"
+
+msgid "Machine name"
+msgstr "Machine name"
+
+msgid "Manager API"
+msgstr "Manager API"
+
+msgid "Manual association"
+msgstr "Manual association"
+
+msgid "Manual association."
+msgstr "Manual association."
+
+msgid "Manual association. Replaced the association from the previous manager."
+msgstr "Manual association. Replaced the association from the previous manager."
+
+msgid "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
+msgstr "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
+
+msgid "Manual matching completed. See the selected device below."
+msgstr "Manual matching completed. See the selected device below."
+
+msgid "Manual matching processed. Check the selected device result below."
+msgstr "Manual matching processed. Check the selected device result below."
+
+msgid "Matching status"
+msgstr "Matching status"
+
+msgid "Missing or invalid %s."
+msgstr "Missing or invalid %s."
+
+msgid "Monitoring actions saved in ProvConnect."
+msgstr "Monitoring actions saved in ProvConnect."
+
+msgid "Monitoring changed during retrieval. Try again."
+msgstr "Monitoring changed during retrieval. Try again."
+
+msgid "Monitoring exceeds the interactive retrieval limit."
+msgstr "Monitoring exceeds the interactive retrieval limit."
+
+msgid "Monitoring retrieval timed out. No tickets were changed."
+msgstr "Monitoring retrieval timed out. No tickets were changed."
+
+msgid "Monitoring tickets"
+msgstr "Monitoring tickets"
+
+msgid "More than one GLPI computer satisfies every selected criterion."
+msgstr "More than one GLPI computer satisfies every selected criterion."
+
+msgid "More than one ProvConnect device satisfies these criteria for the computer."
+msgstr "More than one ProvConnect device satisfies these criteria for the computer."
+
+msgid "More than one computer has this agent identifier."
+msgstr "More than one computer has this agent identifier."
+
+msgid "No API key saved"
+msgstr "No API key saved"
+
+msgid "No computer satisfies every selected criterion in this entity."
+msgstr "No computer satisfies every selected criterion in this entity."
+
+msgid "No devices match these filters."
+msgstr "No devices match these filters."
+
+msgid "No monitoring alert rules are visible to this API account."
+msgstr "No monitoring alert rules are visible to this API account."
+
+msgid "Not linked"
+msgstr "Not linked"
+
+msgid "Not registered"
+msgstr "Not registered"
+
+msgid "Open in ProvConnect (new tab)"
+msgstr "Open in ProvConnect (new tab)"
+
+msgid "Order devices"
+msgstr "Order devices"
+
+msgid "Potential matches first, then name"
+msgstr "Potential matches first, then name"
+
+msgid "Preview only. Associations have not been changed."
+msgstr "Preview only. Associations have not been changed."
+
+msgid "ProvConnect association"
+msgstr "ProvConnect association"
+
+msgid "ProvConnect device"
+msgstr "ProvConnect device"
+
+msgid "ProvConnect incident #%d"
+msgstr "ProvConnect incident #%d"
+
+msgid "ProvConnect incident #%d has closed. Recovery was confirmed by the manager."
+msgstr "ProvConnect incident #%d has closed. Recovery was confirmed by the manager."
+
+msgid "ProvConnect inventory to GLPI"
+msgstr "ProvConnect inventory to GLPI"
+
+msgid "ProvConnect monitoring ticket rules"
+msgstr "ProvConnect monitoring ticket rules"
+
+msgid "ProvConnect settings"
+msgstr "ProvConnect settings"
+
+msgid "ProvConnect settings sections"
+msgstr "ProvConnect settings sections"
+
+msgid "ProvConnect username"
+msgstr "ProvConnect username"
+
+msgid "Re-enter a new key after testing it."
+msgstr "Re-enter a new key after testing it."
+
+msgid "Ready"
+msgstr "Ready"
+
+msgid "Recent tracked tickets"
+msgstr "Recent tracked tickets"
+
+msgid "Recovery could not be applied to the new ticket."
+msgstr "Recovery could not be applied to the new ticket."
+
+msgid "Registered"
+msgstr "Registered"
+
+msgid "Replace association from previous manager"
+msgstr "Replace association from previous manager"
+
+msgid "Resolve ticket"
+msgstr "Resolve ticket"
+
+msgid "Rule"
+msgstr "Rule"
+
+msgid "Rule:"
+msgstr "Rule:"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save identification settings"
+msgstr "Save identification settings"
+
+msgid "Save inventory settings"
+msgstr "Save inventory settings"
+
+msgid "Saved in GLPI"
+msgstr "Saved in GLPI"
+
+msgid "Saved matching criteria are invalid. Save a new selection."
+msgstr "Saved matching criteria are invalid. Save a new selection."
+
+msgid "Saving applies this policy to the active GLPI entity. Ambiguous and partial matches require manual association."
+msgstr "Saving applies this policy to the active GLPI entity. Ambiguous and partial matches require manual association."
+
+msgid "Saving registers the HTTPS webhook with a Manager administrator API key."
+msgstr "Saving registers the HTTPS webhook with a Manager administrator API key."
+
+msgid "Search computer name in this entity"
+msgstr "Search computer name in this entity"
+
+msgid "Search each side, update the choices, then select the device and computer to link."
+msgstr "Search each side, update the choices, then select the device and computer to link."
+
+msgid "Search name, IP, MAC, BIOS serial or identifier"
+msgstr "Search name, IP, MAC, BIOS serial or identifier"
+
+msgid "Select GLPI computer (%d choices)"
+msgstr "Select GLPI computer (%d choices)"
+
+msgid "Select ProvConnect device (%d choices)"
+msgstr "Select ProvConnect device (%d choices)"
+
+msgid "Select at least one supported identification field."
+msgstr "Select at least one supported identification field."
+
+msgid "Server URL"
+msgstr "Server URL"
+
+msgid "Showing %1$d of %2$d ProvConnect devices returned by the API."
+msgstr "Showing %1$d of %2$d ProvConnect devices returned by the API."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Synchronize now"
+msgstr "Synchronize now"
+
+msgid "TLS verification failed. Check the server certificate and GLPI trust store."
+msgstr "TLS verification failed. Check the server certificate and GLPI trust store."
+
+msgid "Test connection"
+msgstr "Test connection"
+
+msgid "Testing does not save changes."
+msgstr "Testing does not save changes."
+
+msgid "The API endpoint accepted the connection. This does not verify device or monitoring permissions."
+msgstr "The API endpoint accepted the connection. This does not verify device or monitoring permissions."
+
+msgid "The API rate limit was reached. Try again later."
+msgstr "The API rate limit was reached. Try again later."
+
+msgid "The API returned a device without a valid identifier or hostname."
+msgstr "The API returned a device without a valid identifier or hostname."
+
+msgid "The API returned an incomplete device list. No associations were changed."
+msgstr "The API returned an incomplete device list. No associations were changed."
+
+msgid "The API returned an unsupported device-list response."
+msgstr "The API returned an unsupported device-list response."
+
+msgid "The API returned duplicate device identifiers. No associations were changed."
+msgstr "The API returned duplicate device identifiers. No associations were changed."
+
+msgid "The API returned invalid device identification fields."
+msgstr "The API returned invalid device identification fields."
+
+msgid "The associated GLPI computer is unavailable or cannot be updated in the active entity."
+msgstr "The associated GLPI computer is unavailable or cannot be updated in the active entity."
+
+msgid "The computer is unavailable or cannot be updated."
+msgstr "The computer is unavailable or cannot be updated."
+
+msgid "The configured manager changed during synchronization. No associations were changed."
+msgstr "The configured manager changed during synchronization. No associations were changed."
+
+msgid "The device association changed. Reload the page and try again."
+msgstr "The device association changed. Reload the page and try again."
+
+msgid "The device list changed during retrieval. Refresh and try again."
+msgstr "The device list changed during retrieval. Refresh and try again."
+
+msgid "The existing association is outside this entity, deleted or unavailable."
+msgstr "The existing association is outside this entity, deleted or unavailable."
+
+msgid "The incremental rule scope exceeds the supported limit."
+msgstr "The incremental rule scope exceeds the supported limit."
+
+msgid "The manager monitoring API is missing stable rule/device identifiers or returned invalid data. Update the manager before enabling automation."
+msgstr "The manager monitoring API is missing stable rule/device identifiers or returned invalid data. Update the manager before enabling automation."
+
+msgid "The previous webhook could not be removed from its Manager."
+msgstr "The previous webhook could not be removed from its Manager."
+
+msgid "The rule changed in ProvConnect. Reload the page and review the current actions."
+msgstr "The rule changed in ProvConnect. Reload the page and review the current actions."
+
+msgid "The selected device is no longer visible to the API account."
+msgstr "The selected device is no longer visible to the API account."
+
+msgid "The selected device is no longer visible to the API account. Reload the page and try again."
+msgstr "The selected device is no longer visible to the API account. Reload the page and try again."
+
+msgid "The selected entity changed. Reload the page before matching."
+msgstr "The selected entity changed. Reload the page before matching."
+
+msgid "The selected entity changed. Reload the page."
+msgstr "The selected entity changed. Reload the page."
+
+msgid "The server hostname could not be resolved from the GLPI server."
+msgstr "The server hostname could not be resolved from the GLPI server."
+
+msgid "The stored associations disagree. Refresh and check the computer before replacing its link."
+msgstr "The stored associations disagree. Refresh and check the computer before replacing its link."
+
+msgid "The ticket workflow did not accept the solution."
+msgstr "The ticket workflow did not accept the solution."
+
+msgid "These actions are shared with ProvConnect and apply to the entire rule. Existing entity restrictions still apply."
+msgstr "These actions are shared with ProvConnect and apply to the entire rule. Existing entity restrictions still apply."
+
+msgid "This ProvConnect device is already linked to another GLPI computer. Its association was preserved."
+msgstr "This ProvConnect device is already linked to another GLPI computer. Its association was preserved."
+
+msgid "This computer already has a different association."
+msgstr "This computer already has a different association."
+
+msgid "This computer already has a different association. For a link from an older manager, select Replace association from previous manager."
+msgstr "This computer already has a different association. For a link from an older manager, select Replace association from previous manager."
+
+msgid "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
+msgstr "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
+
+msgid "This device list exceeds the 10,000-device interactive limit. No associations were changed."
+msgstr "This device list exceeds the 10,000-device interactive limit. No associations were changed."
+
+msgid "This device list exceeds the interactive limit. No associations were changed."
+msgstr "This device list exceeds the interactive limit. No associations were changed."
+
+msgid "This manager needs the monitoring integration API update before ticket automation can run."
+msgstr "This manager needs the monitoring integration API update before ticket automation can run."
+
+msgid "This option moves the selected GLPI computer to the current manager. Existing tickets are kept. It cannot replace another link within the current manager or move a device already linked to another computer."
+msgstr "This option moves the selected GLPI computer to the current manager. Existing tickets are kept. It cannot replace another link within the current manager or move a device already linked to another computer."
+
+msgid "Ticket #"
+msgstr "Ticket #"
+
+msgid "Ticket creation failed."
+msgstr "Ticket creation failed."
+
+msgid "Ticket solution failed."
+msgstr "Ticket solution failed."
+
+msgid "Unable to contact the API. Check connectivity from the GLPI server (transport code %d)."
+msgstr "Unable to contact the API. Check connectivity from the GLPI server (transport code %d)."
+
+msgid "Unable to import the legacy device identifier."
+msgstr "Unable to import the legacy device identifier."
+
+msgid "Unable to initialize the HTTP client."
+msgstr "Unable to initialize the HTTP client."
+
+msgid "Unable to load devices. Check the plugin update, API permissions and GLPI logs."
+msgstr "Unable to load devices. Check the plugin update, API permissions and GLPI logs."
+
+msgid "Unable to process connection settings. Check GLPI configuration storage and the encryption key."
+msgstr "Unable to process connection settings. Check GLPI configuration storage and the encryption key."
+
+msgid "Unable to process monitoring settings. Check the plugin update and ProvConnect logs."
+msgstr "Unable to process monitoring settings. Check the plugin update and ProvConnect logs."
+
+msgid "Unable to replace the previous manager association."
+msgstr "Unable to replace the previous manager association."
+
+msgid "Unable to retire the imported legacy identifier."
+msgstr "Unable to retire the imported legacy identifier."
+
+msgid "Unable to retrieve incremental changes. Check the manager version, API permissions and connectivity."
+msgstr "Unable to retrieve incremental changes. Check the manager version, API permissions and connectivity."
+
+msgid "Unable to retrieve the device inventory."
+msgstr "Unable to retrieve the device inventory."
+
+msgid "Unable to save the association."
+msgstr "Unable to save the association."
+
+msgid "Unexpected API response (HTTP %d). Redirects are not followed; check the base URL."
+msgstr "Unexpected API response (HTTP %d). Redirects are not followed; check the base URL."
+
+msgid "Unknown configuration action."
+msgstr "Unknown configuration action."
+
+msgid "Unknown device matching action."
+msgstr "Unknown device matching action."
+
+msgid "Unknown monitoring action."
+msgstr "Unknown monitoring action."
+
+msgid "Unlink and exclude"
+msgstr "Unlink and exclude"
+
+msgid "Unmatched"
+msgstr "Unmatched"
+
+msgid "Unsupported incremental event. Update the plugin before retrying."
+msgstr "Unsupported incremental event. Update the plugin before retrying."
+
+msgid "Unsupported or oversized monitoring response. No tickets were changed."
+msgstr "Unsupported or oversized monitoring response. No tickets were changed."
+
+msgid "Update ProvConnect Manager to edit shared monitoring actions."
+msgstr "Update ProvConnect Manager to edit shared monitoring actions."
+
+msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
+msgstr "Update and enable the proVconnect plugin in Setup > Plugins first."
+
+msgid "Update choices"
+msgstr "Update choices"
+
+msgid "User API key"
+msgstr "User API key"
+
+msgid "Waiting for a successful delivery."
+msgstr "Waiting for a successful delivery."
+
+msgid "Webhook status"
+msgstr "Webhook status"
+
+msgid "[ProvConnect] %1$s - %2$s"
+msgstr "[ProvConnect] %1$s - %2$s"

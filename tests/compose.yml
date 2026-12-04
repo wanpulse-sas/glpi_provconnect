@@ -1,0 +1,55 @@
+name: glpi-provconnect-validation
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: disposable-validation-only
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/validation.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+  glpi10:
+    image: glpi/glpi:10.0.28
+    environment:
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: 3306
+      GLPI_DB_NAME: glpi10
+      GLPI_DB_USER: validation
+      GLPI_DB_PASSWORD: disposable-validation-only
+    volumes:
+      - ../provconnect:/var/www/glpi/marketplace/provconnect:ro
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8081:80"]
+  glpi11:
+    image: glpi/glpi:11.0.14
+    environment:
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: 3306
+      GLPI_DB_NAME: glpi11
+      GLPI_DB_USER: validation
+      GLPI_DB_PASSWORD: disposable-validation-only
+    volumes:
+      - ../provconnect:/var/glpi/marketplace/provconnect:ro
+    tmpfs:
+      - /var/glpi/marketplace:uid=33,gid=33,mode=0755
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8082:80"]
+  glpi12:
+    image: glpi/glpi:12.0.3
+    environment:
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: 3306
+      GLPI_DB_NAME: glpi12
+      GLPI_DB_USER: validation
+      GLPI_DB_PASSWORD: disposable-validation-only
+    volumes:
+      - ../provconnect:/var/glpi/marketplace/provconnect:ro
+    tmpfs:
+      - /var/glpi/marketplace:uid=33,gid=33,mode=0755
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8083:80"]

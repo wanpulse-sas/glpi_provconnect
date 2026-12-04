@@ -1,0 +1,133 @@
+<div class="container-fluid" style="max-width: 1400px">
+    {% include '@provconnect/navigation.html.twig' with {active_tab: 'matching'} only %}
+    <h2 class="h3">{{ __('Device matching', 'provconnect') }}</h2>
+    <p>{{ __('GLPI entity:', 'provconnect') }} <strong>{{ entity_name }}</strong>{{ __('. Only computers directly in this entity are matched. Change the active entity in GLPI to work with another entity.', 'provconnect') }}</p>
+    <p>{{ __('Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational.', 'provconnect') }}</p>
+    {% if notice != '' %}<output class="alert alert-info d-block" aria-live="polite">{{ notice }}</output>{% endif %}
+    {% if can_update %}
+        <form method="post" action="{{ form_url }}" class="mb-3">
+            {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <input type="hidden" name="entity" value="{{ entity }}">
+            <fieldset><legend>{{ __('Automatic identification settings', 'provconnect') }}</legend>
+                {% for field, label in fields %}
+                    <div class="form-check"><input class="form-check-input" id="criteria-{{ field }}" name="criteria[]" type="checkbox" value="{{ field }}" {{ field in criteria ? 'checked' : '' }}><label class="form-check-label" for="criteria-{{ field }}">{{ __(label, 'provconnect') }}</label></div>
+                {% endfor %}
+                <p>{{ __('All selected fields are required (AND). MAC addresses are compared with active GLPI network ports; BIOS serial is compared with the GLPI computer serial number. Settings apply to this manager and entity.', 'provconnect') }}</p>
+            </fieldset>
+            <button class="btn btn-secondary" name="action" value="settings" type="submit">{{ __('Save identification settings', 'provconnect') }}</button>
+        </form>
+    {% endif %}
+    {% if error != '' %}
+        <output class="alert alert-danger d-block" aria-live="polite">{{ error }}</output>
+    {% else %}
+        <output class="alert alert-info d-block" aria-live="polite">
+            {{ __('Showing %1$d of %2$d ProvConnect devices returned by the API.', 'provconnect')|format(rows|length, total_rows) }}
+            {{ status_message }}
+        </output>
+        {% if can_update %}
+            <form method="post" action="{{ form_url }}" class="mb-3">
+                {% if needs_csrf_token %}
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                {% endif %}
+                <input type="hidden" name="entity" value="{{ entity }}">
+                <button class="btn btn-primary" type="submit" name="action" value="match">{{ __('Automatically match existing computers', 'provconnect') }}</button>
+            </form>
+        {% endif %}
+        <section class="card mb-3" aria-labelledby="manual-association-heading">
+            <div class="card-body">
+                <h2 id="manual-association-heading" class="card-title">{{ __('Manual association', 'provconnect') }}</h2>
+                <p>{{ __('Search each side, update the choices, then select the device and computer to link.', 'provconnect') }}</p>
+                {% if can_update %}
+                    <form id="manual-association" method="post" action="{{ form_url }}">
+                        {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+                        <input type="hidden" name="entity" value="{{ entity }}">
+                    </form>
+                {% endif %}
+                <form method="get" action="devices.php">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <fieldset><legend>{{ __('ProvConnect device', 'provconnect') }}</legend>
+                                <label for="device-search" class="form-label">{{ __('Search name, IP, MAC, BIOS serial or identifier', 'provconnect') }}</label>
+                                <input id="device-search" name="search" type="search" class="form-control mb-2" value="{{ search }}">
+                                <label for="device-status" class="form-label">{{ __('Matching status', 'provconnect') }}</label>
+                                <select id="device-status" name="status" class="form-select mb-2"><option value="">{{ __('All statuses', 'provconnect') }}</option>{% for option in statuses %}<option value="{{ option }}" {{ status == option ? 'selected' : '' }}>{{ __(option, 'provconnect') }}</option>{% endfor %}</select>
+                                <label for="device-sort" class="form-label">{{ __('Order devices', 'provconnect') }}</label>
+                                <select id="device-sort" name="sort" class="form-select mb-2">{% for value, label in sorts %}<option value="{{ value }}" {{ sort == value ? 'selected' : '' }}>{{ __(label, 'provconnect') }}</option>{% endfor %}</select>
+                                {% if can_update %}
+                                    <label for="manual-device" class="form-label">{{ __('Select ProvConnect device (%d choices)', 'provconnect')|format(rows|length) }}</label>
+                                    <select id="manual-device" name="device_guid" form="manual-association" class="form-select" required><option value="">{{ __('Choose a device', 'provconnect') }}</option>{% for row in rows %}<option value="{{ row['guid'] }}">{{ row['hostname'] ~ ' — ' ~ __(row['status'], 'provconnect') ~ ' — ' ~ row['guid'] }}</option>{% endfor %}</select>
+                                {% endif %}
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <fieldset><legend>{{ __('GLPI computer', 'provconnect') }}</legend>
+                                <label for="computer-search" class="form-label">{{ __('Search computer name in this entity', 'provconnect') }}</label>
+                                <input id="computer-search" name="computer_search" type="search" class="form-control mb-2" value="{{ computer_search }}">
+                                {% if can_update %}
+                                    <label for="manual-computer" class="form-label">{{ __('Select GLPI computer (%d choices)', 'provconnect')|format(computers|length) }}</label>
+                                    <select id="manual-computer" name="computer_id" form="manual-association" class="form-select" required><option value="">{{ __('Choose a computer', 'provconnect') }}</option>{% for computer in computers %}<option value="{{ computer['id'] }}">{{ computer['name'] }} (#{{ computer['id'] }})</option>{% endfor %}</select>
+                                {% endif %}
+                            </fieldset>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary mt-3" type="submit">{{ __('Update choices', 'provconnect') }}</button>
+                    <a href="devices.php" class="btn btn-link mt-3">{{ __('Clear searches and filters', 'provconnect') }}</a>
+                </form>
+                <p class="mt-2">{{ __('Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices.', 'provconnect') }}</p>
+                {% if can_update %}
+                    <div class="form-check mb-2">
+                        <input id="replace-previous-manager" name="replace_previous_manager" value="1" type="checkbox" form="manual-association" class="form-check-input">
+                        <label for="replace-previous-manager" class="form-check-label">{{ __('Replace association from previous manager', 'provconnect') }}</label>
+                    </div>
+                    <p>{{ __('This option moves the selected GLPI computer to the current manager. Existing tickets are kept. It cannot replace another link within the current manager or move a device already linked to another computer.', 'provconnect') }}</p>
+                    <button form="manual-association" class="btn btn-primary" type="submit" name="action" value="manual">{{ __('Link selected devices', 'provconnect') }}</button>
+                    <p class="mt-2 mb-0">{{ __('Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link.', 'provconnect') }}</p>
+                {% endif %}
+            </div>
+        </section>
+        {% if can_update %}
+        {% endif %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <caption>{{ __('Live ProvConnect devices and their GLPI matching results', 'provconnect') }}</caption>
+                <thead><tr><th scope="col">{{ __('Hostname', 'provconnect') }}</th><th scope="col">{{ __('IP address', 'provconnect') }}</th><th scope="col">{{ __('MAC address', 'provconnect') }}</th><th scope="col">{{ __('BIOS serial', 'provconnect') }}</th><th scope="col">{{ __('Agent identifier', 'provconnect') }}</th><th scope="col">{{ __('GLPI computer', 'provconnect') }}</th><th scope="col">{{ __('Status', 'provconnect') }}</th><th scope="col">{{ __('Details', 'provconnect') }}</th></tr></thead>
+                <tbody>
+                    {% if rows is empty %}<tr><td colspan="8">{{ __('No devices match these filters.', 'provconnect') }}</td></tr>{% endif %}
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row['hostname'] }}</td>
+                            <td>{{ row['ip'] }}</td>
+                            <td>{{ row['mac'] }}</td>
+                            <td>{{ row['serial'] }}</td>
+                            <td>{{ row['guid'] }}</td>
+                            <td>{% if row['computer'] != null %}
+                                <a href="{{ computer_form_url ~ '?id=' ~ row['computer']['id'] }}">{{ row['computer']['name'] }}</a>
+                            {% else %}—{% endif %}</td>
+                            <td>{{ __(row['status'], 'provconnect') }}</td>
+                            <td>
+                                {{ row['reason'] }}
+                                {% if can_update and (row['linked_computer_id'] == 0 or row['status'] == 'Linked') %}
+                                    <form method="post" action="{{ form_url }}" class="d-flex flex-wrap gap-2 mt-2">
+                                        {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+                                        <input type="hidden" name="entity" value="{{ entity }}">
+                                        <input type="hidden" name="manager_source" value="{{ manager_source }}">
+                                        <input type="hidden" name="device_guid" value="{{ row['guid'] }}">
+                                        <input type="hidden" name="linked_computer_id" value="{{ row['linked_computer_id'] }}">
+                                        {% if row['status'] == 'Linked' %}
+                                            <button class="btn btn-sm btn-outline-danger" name="action" value="unlink_and_exclude" type="submit">{{ __('Unlink and exclude', 'provconnect') }}</button>
+                                        {% endif %}
+                                        {% if row['matching_excluded'] %}
+                                            <button class="btn btn-sm btn-outline-secondary" name="action" value="allow_matching" type="submit">{{ __('Allow automatic matching', 'provconnect') }}</button>
+                                        {% elseif row['linked_computer_id'] == 0 %}
+                                            <button class="btn btn-sm btn-outline-secondary" name="action" value="exclude" type="submit">{{ __('Exclude from automatic matching', 'provconnect') }}</button>
+                                        {% endif %}
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>

@@ -1,0 +1,66 @@
+<div class="container-fluid" style="max-width: 1400px">
+    {% include '@provconnect/navigation.html.twig' with {active_tab: 'monitoring'} only %}
+    <h2 class="h3">{{ __('Monitoring tickets', 'provconnect') }}</h2>
+    <p class="mb-2">{{ __('Entity:', 'provconnect') }} <strong>{{ entity_name }}</strong></p>
+    <p class="mb-2">{{ __('These actions are shared with ProvConnect and apply to the entire rule. Existing entity restrictions still apply.', 'provconnect') }}</p>
+    {% if error != '' %}
+        <output class="alert alert-danger d-block" aria-live="polite">{{ error }}</output>
+    {% endif %}
+    {% if message != '' %}<output class="alert alert-info d-block" aria-live="polite">{{ message }}</output>{% endif %}
+    <form method="post" action="monitoring.php" class="mb-3">
+        {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+        <input type="hidden" name="entity" value="{{ entity }}">
+        <button class="btn btn-secondary btn-sm" name="action" value="sync" type="submit">{{ __('Synchronize now', 'provconnect') }}</button>
+    </form>
+    {% if rules is not empty %}
+        <div class="table-responsive">
+            <table class="table table-sm table-vcenter mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('Rule', 'provconnect') }}</th>
+                        <th scope="col" id="pc-open-action" class="text-center">{{ __('Create ticket', 'provconnect') }}</th>
+                        <th scope="col" id="pc-close-action" class="text-center">{{ __('Resolve ticket', 'provconnect') }}</th>
+                        <th scope="col" class="text-end">{{ __('Actions', 'provconnect') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rule in rules %}
+                        {% set guid = rule.Guid|lower %}
+                        <tr>
+                            <th scope="row">
+                                <span id="pc-rule-{{ guid }}">{{ rule.Name }}</span>
+                                {% if guid in selected and not (rule.GlpiActionsConfigured|default(false) or rule.GlpiOnOpening or rule.GlpiOnClosing) %}
+                                    <small class="d-block text-muted fw-normal">{{ __('An earlier selection is active in this entity. Save this rule to use the shared actions.', 'provconnect') }}</small>
+                                {% endif %}
+                            </th>
+                            <td class="text-center">
+                                <input class="form-check-input m-0" id="open-{{ guid }}" name="open" value="1" type="checkbox" form="pc-rule-form-{{ guid }}"
+                                       aria-labelledby="pc-open-action pc-rule-{{ guid }}" {{ rule.GlpiOnOpening ? 'checked' : '' }}>
+                            </td>
+                            <td class="text-center">
+                                <input class="form-check-input m-0" id="close-{{ guid }}" name="close" value="1" type="checkbox" form="pc-rule-form-{{ guid }}"
+                                       aria-labelledby="pc-close-action pc-rule-{{ guid }}" {{ rule.GlpiOnClosing ? 'checked' : '' }}>
+                            </td>
+                            <td class="text-end">
+                                <form id="pc-rule-form-{{ guid }}" method="post" action="monitoring.php">
+                                    {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+                                    <input type="hidden" name="entity" value="{{ entity }}">
+                                    <input type="hidden" name="rule_guid" value="{{ guid }}">
+                                    <input type="hidden" name="previous_open" value="{{ rule.GlpiOnOpening ? '1' : '0' }}">
+                                    <input type="hidden" name="previous_close" value="{{ rule.GlpiOnClosing ? '1' : '0' }}">
+                                    <button class="btn btn-primary btn-sm" name="action" value="save" type="submit" aria-describedby="pc-rule-{{ guid }}">{{ __('Save', 'provconnect') }}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>{{ __('No monitoring alert rules are visible to this API account.', 'provconnect') }}</p>
+    {% endif %}
+    <h2 class="h3 mt-4">{{ __('Recent tracked tickets', 'provconnect') }}</h2>
+    <ul>{% for event in tickets %}
+            <li>{{ __('Incident #', 'provconnect') }}{{ event['incident_id'] }} → <a href="{{ ticket_form_url ~ '?id=' ~ event['tickets_id'] }}">{{ __('Ticket #', 'provconnect') }}{{ event['tickets_id'] }}</a></li>
+    {% endfor %}</ul>
+</div>

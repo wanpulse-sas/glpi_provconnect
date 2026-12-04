@@ -1,0 +1,88 @@
+<div class="container-fluid" style="max-width: 1200px">
+    {% include '@provconnect/navigation.html.twig' with {active_tab: active_tab} only %}
+    <h2 class="h3">{{ active_tab == 'inventory' ? __('Inventory synchronization', 'provconnect') : __('Connection and synchronization', 'provconnect') }}</h2>
+    {% if message != '' %}
+        <output class="alert {{ success ? 'alert-success' : 'alert-danger' }} d-block" aria-live="polite">{{ message }}</output>
+    {% endif %}
+    {% if active_tab == 'connection' %}
+    <div class="card card-body mb-3">
+        <div class="row g-3">
+            <section class="col-md-6" aria-labelledby="pc-key-status">
+                <h3 id="pc-key-status" class="h6 mb-2">{{ __('API key status', 'provconnect') }}</h3>
+                {% if has_key %}
+                    <span class="badge bg-success text-white">{{ __('Saved in GLPI', 'provconnect') }}</span>
+                {% else %}
+                    <span class="badge bg-secondary text-white">{{ __('No API key saved', 'provconnect') }}</span>
+                {% endif %}
+            </section>
+            <section class="col-md-6" aria-labelledby="pc-webhook-status">
+                <h3 id="pc-webhook-status" class="h6 mb-2">{{ __('Webhook status', 'provconnect') }}</h3>
+                {% if webhook.state == 'registered' %}
+                    <span class="badge bg-success text-white">{{ __('Registered', 'provconnect') }}</span>
+                    {% if webhook.last_received %}
+                        <div class="small mt-1">{{ __('Last successful delivery', 'provconnect') }} <strong>{{ webhook.last_received }}</strong></div>
+                    {% else %}
+                        <div class="small mt-1">{{ __('Waiting for a successful delivery.', 'provconnect') }}</div>
+                    {% endif %}
+                {% elseif webhook.state == 'invalid_url' %}
+                    <span class="badge bg-warning text-dark">{{ __('HTTPS URL required', 'provconnect') }}</span>
+                    <div class="small mt-1">{{ __('Enter a reachable HTTPS callback URL and save.', 'provconnect') }}</div>
+                {% else %}
+                    <span class="badge bg-secondary text-white">{{ __('Not registered', 'provconnect') }}</span>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+    <form class="card card-body mb-4" method="post" action="config.php?tab={{ active_tab }}" autocomplete="off">
+        {% if needs_csrf_token %}
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        {% endif %}
+        <fieldset>
+            <legend>{{ __('Manager API', 'provconnect') }}</legend>
+            <div class="mb-3">
+                <label for="provconnect-url" class="form-label">{{ __('Server URL', 'provconnect') }}</label>
+                <input id="provconnect-url" class="form-control" name="server_url" type="url" required value="{{ form['server_url'] }}" placeholder="https://manager.example.com" aria-describedby="provconnect-url-help">
+                <p id="provconnect-url-help">{{ __('Enter the manager base URL, without /api. In Docker, use host.docker.internal to reach a manager on the host computer.', 'provconnect') }}</p>
+            </div>
+            <div class="mb-3">
+                <label for="provconnect-username" class="form-label">{{ __('ProvConnect username', 'provconnect') }}</label>
+                <input id="provconnect-username" class="form-control" name="username" required value="{{ form['username'] }}" autocomplete="off">
+            </div>
+            <div class="mb-3">
+                <label for="provconnect-key" class="form-label">{{ __('User API key', 'provconnect') }}</label>
+                <input id="provconnect-key" class="form-control" name="api_key" type="password" value="" autocomplete="new-password" aria-describedby="provconnect-key-help">
+                <p id="provconnect-key-help" class="form-text mb-0">
+                    {{ __('Enter the API key for this ProvConnect username.', 'provconnect') }}
+                    {% if has_key %}{{ __('Leave this field blank to keep the saved key.', 'provconnect') }}{% endif %}
+                    {{ __('Re-enter a new key after testing it.', 'provconnect') }}
+                </p>
+            </div>
+            <div class="mb-3">
+                <label for="pc-webhook-url" class="form-label">{{ __('GLPI webhook URL reachable from the Manager', 'provconnect') }}</label>
+                <input id="pc-webhook-url" type="url" class="form-control" name="webhook_url" required value="{{ integration['webhook_url'] }}">
+                <p>{{ __('Saving registers the HTTPS webhook with a Manager administrator API key.', 'provconnect') }}</p>
+            </div>
+        </fieldset>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-primary" name="action" value="save" type="submit">{{ __('Save', 'provconnect') }}</button>
+        <button class="btn btn-secondary" name="action" value="test" type="submit">{{ __('Test connection', 'provconnect') }}</button>
+        <button class="btn btn-outline-danger" name="action" value="disconnect" type="submit" formnovalidate>{{ __('Disconnect', 'provconnect') }}</button>
+        </div>
+    </form>
+    {% else %}
+    <form class="card card-body mb-4" method="post" action="config.php?tab={{ active_tab }}">
+        {% if needs_csrf_token %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}
+        <fieldset>
+            <legend>{{ __('ProvConnect inventory to GLPI', 'provconnect') }}</legend>
+            <p>{{ __('Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect.', 'provconnect') }}</p>
+            <div class="form-check mb-3">
+                <input id="pc-inventory-create" name="inventory_create" type="checkbox" class="form-check-input" value="1" {{ integration['inventory_create']|default('1') == '1' ? 'checked' : '' }}>
+                <label for="pc-inventory-create" class="form-check-label">{{ __('Create a computer when no match exists', 'provconnect') }}</label>
+            </div>
+            <p>{{ __('Saving applies this policy to the active GLPI entity. Ambiguous and partial matches require manual association.', 'provconnect') }} ({{ active_entity }})</p>
+            {% if integration['inventory_entity'] is defined %}<p>{{ __('Configured inventory entity', 'provconnect') }}: {{ integration['inventory_entity'] }}</p>{% endif %}
+            <button type="submit" class="btn btn-primary" name="action" value="inventory">{{ __('Save inventory settings', 'provconnect') }}</button>
+        </fieldset>
+    </form>
+    {% endif %}
+</div>

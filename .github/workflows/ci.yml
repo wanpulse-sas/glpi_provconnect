@@ -1,0 +1,43 @@
+name: Plugin validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, mbstring, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress --no-plugins
+      - run: composer validate --strict
+      - run: composer audit --locked
+      - run: composer lint
+      - run: |
+          for test in connection matcher association deviceview webhook; do php "tests/${test}_test.php"; done
+          python3 tools/update-locales.py
+          git diff --exit-code -- provconnect/locales
+          php tools/build-release.php
+  minimum-php-syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          tools: none
+          coverage: none
+      - run: find provconnect -name '*.php' -print0 | xargs -0 -n1 php -l
+  marketplace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose -f tests/compose.yml up -d
+      - shell: pwsh
+        run: ./tests/run-matrix.ps1
+      - if: always()
+        run: docker compose -f tests/compose.yml down -v

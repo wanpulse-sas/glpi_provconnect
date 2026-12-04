@@ -1,0 +1,13 @@
+{
+    "name": "wanpulse-sas/glpi-provconnect",
+    "description": "ProvConnect device associations and monitoring tickets for GLPI",
+    "license": "MIT",
+    "type": "project",
+    "require": {"php": ">=8.2"},
+    "require-dev": {"friendsofphp/php-cs-fixer": "^3.94", "twig/twig": "^3.31.1"},
+    "config": {"allow-plugins": false, "sort-packages": true},
+    "scripts": {
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "format": "php-cs-fixer fix"
+    }
+}
