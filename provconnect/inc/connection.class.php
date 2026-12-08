@@ -155,15 +155,9 @@ final class PluginProvconnectConnection
         $deadline = microtime(true) + 20;
         $expectedRecords = null;
         $expectedPages = null;
+        $useLegacyEndpoint = false;
         for ($page = 1; $page <= 100; $page++) {
-            $remaining = (int) floor($deadline - microtime(true));
-            if ($remaining < 1) {
-                throw new PluginProvconnectException(__('Device retrieval timed out. No associations were changed.', 'provconnect'));
-            }
-            $response = self::request($settings, '/api/devices?' . http_build_query([
-                'rows' => 100, 'page' => $page, 'groupId' => 1,
-                'sidx' => 'AgentIdentifier', 'sord' => 'asc',
-            ]), false, min(15, $remaining));
+            $response = self::requestDevicePage($settings, $page, $deadline, $useLegacyEndpoint);
             if ($response['error'] !== 0) {
                 throw new PluginProvconnectException(self::transportError($response['error']));
             }
@@ -197,6 +191,34 @@ final class PluginProvconnectConnection
             }
         }
         throw new PluginProvconnectException(__('This device list exceeds the 10,000-device interactive limit. No associations were changed.', 'provconnect'));
+    }
+
+    private static function requestDevicePage(array $settings, int $page, float $deadline, bool &$useLegacyEndpoint): array
+    {
+        if (!$useLegacyEndpoint) {
+            $path = '/api/v1/glpi/devices?' . http_build_query(['page' => $page]);
+            $response = self::request($settings, $path, false, self::deviceListTimeout($deadline));
+            if ($page !== 1 || $response['error'] !== 0 || $response['status'] !== 404) {
+                return $response;
+            }
+            $useLegacyEndpoint = true;
+        }
+
+        $path = '/api/devices?' . http_build_query([
+            'rows' => 100, 'page' => $page, 'groupId' => 1,
+            'sidx' => 'AgentIdentifier', 'sord' => 'asc',
+        ]);
+        return self::request($settings, $path, false, self::deviceListTimeout($deadline));
+    }
+
+    private static function deviceListTimeout(float $deadline): int
+    {
+        $remaining = (int) floor($deadline - microtime(true));
+        if ($remaining < 1) {
+            throw new PluginProvconnectException(__('Device retrieval timed out. No associations were changed.', 'provconnect'));
+        }
+
+        return min(15, $remaining);
     }
 
     public static function monitoringRules(array $settings): array
