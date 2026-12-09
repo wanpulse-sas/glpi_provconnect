@@ -1,6 +1,8 @@
 <?php
 
 use Glpi\Application\View\TemplateRenderer;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Psr16Cache;
 
 if (!defined('GLPI_ROOT')) {
     require __DIR__ . '/../../../inc/includes.php';
@@ -71,7 +73,56 @@ try {
             throw new RuntimeException('The connection page does not clearly show the saved key and webhook status.');
         }
     }
-    echo 'Settings UI checks passed: navigation, French translations, compact rule rows and connection status.';
+    require_once Plugin::getPhpDir('provconnect') . '/inc/deviceview.class.php';
+    require_once Plugin::getPhpDir('provconnect') . '/inc/matchingpage.class.php';
+    $builds = 0;
+    $buildMatchingPage = static function () use (&$builds): array {
+        $builds++;
+        $devices = [];
+        $computers = [];
+        for ($number = 1; $number <= 5105; $number++) {
+            $computers[] = ['id' => $number, 'name' => 'Workstation ' . $number];
+            $devices[] = [
+                'guid' => 'fixture-' . $number, 'hostname' => 'Device ' . $number,
+                'ip' => '', 'mac' => '', 'serial' => '', 'computer' => null, 'status' => 'Unmatched',
+            ];
+        }
+        $devices[5099]['status'] = 'Ready';
+        $devices[5099]['computer'] = $computers[5099];
+        return [$devices, $computers];
+    };
+    $matchingPage = new PluginProvconnectMatchingpage(new Psr16Cache(new ArrayAdapter()));
+    $query = ['search' => '', 'status' => '', 'sort' => 'name', 'page' => 1, 'computer_search' => '', 'computer_page' => 1];
+    $first = $matchingPage->load('matching', $query, $buildMatchingPage, false);
+    $last = $matchingPage->load('matching', array_replace($query, ['page' => 200, 'computer_page' => 2]), $buildMatchingPage, false);
+    $filtered = $matchingPage->load('matching', array_replace($query, [
+        'search' => 'workstation 5100', 'status' => 'Ready', 'sort' => 'potential',
+        'page' => 12, 'computer_search' => 'WORKSTATION 5100',
+    ]), $buildMatchingPage, false);
+    $priority = $matchingPage->load('matching', array_replace($query, ['sort' => 'potential']), $buildMatchingPage, false);
+    if ($builds !== 1 || count($first['devices']['items']) !== 50 || $first['devices']['total'] !== 5105
+        || $last['devices']['current'] !== 103 || $last['devices']['first'] !== 5101 || count($last['devices']['items']) !== 5
+        || $last['computers']['items'][0]['id'] !== 51 || $filtered['devices']['total'] !== 1 || $filtered['devices']['current'] !== 1
+        || $filtered['devices']['items'][0]['guid'] !== 'fixture-5100' || $filtered['computers']['items'][0]['id'] !== 5100
+        || $priority['devices']['items'][0]['guid'] !== 'fixture-5100') {
+        throw new RuntimeException('Matching pagination must use the whole result set and reuse the snapshot across navigation and filters.');
+    }
+    $html = $renderer->render('@provconnect/pagination.html.twig', [
+        'page' => ['pages' => 103, 'current' => 2, 'previous_url' => 'devices.php?page=1&search=fixture',
+            'next_url' => 'devices.php?page=3&search=fixture'],
+        'label' => 'Devices',
+    ]);
+    $document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+    $xpath = new DOMXPath($document);
+    if ($xpath->evaluate('string(//nav/a[@rel="next"]/@href)') !== 'devices.php?page=3&search=fixture'
+        || $xpath->evaluate('string(//nav/a[@rel="prev"]/@href)') !== 'devices.php?page=1&search=fixture') {
+        throw new RuntimeException('Matching pagination links must retain the filters.');
+    }
+    $matchingPage->load('matching', $query, $buildMatchingPage, true);
+    if ($builds !== 2) {
+        throw new RuntimeException('An explicit matching refresh must rebuild the snapshot.');
+    }
+    echo 'Settings UI checks passed, including device matching pagination across 5,105 devices.';
 } finally {
     Session::loadLanguage($language);
 }

@@ -220,6 +220,9 @@ msgstr "Existing computers are linked using the matching criteria. New computers
 msgid "GLPI computer"
 msgstr "GLPI computer"
 
+msgid "GLPI computer choices"
+msgstr "GLPI computer choices"
+
 msgid "GLPI encryption key support"
 msgstr "GLPI encryption key support"
 
@@ -286,9 +289,6 @@ msgstr "Link selected devices"
 msgid "Linked"
 msgstr "Linked"
 
-msgid "Live ProvConnect devices and their GLPI matching results"
-msgstr "Live ProvConnect devices and their GLPI matching results"
-
 msgid "MAC address"
 msgstr "MAC address"
 
@@ -346,6 +346,9 @@ msgstr "More than one ProvConnect device satisfies these criteria for the comput
 msgid "More than one computer has this agent identifier."
 msgstr "More than one computer has this agent identifier."
 
+msgid "Next"
+msgstr "Next"
+
 msgid "No API key saved"
 msgstr "No API key saved"
 
@@ -370,17 +373,29 @@ msgstr "Open in ProvConnect (new tab)"
 msgid "Order devices"
 msgstr "Order devices"
 
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d of %2$d"
+
 msgid "Potential matches first, then name"
 msgstr "Potential matches first, then name"
 
 msgid "Preview only. Associations have not been changed."
 msgstr "Preview only. Associations have not been changed."
 
+msgid "Previous"
+msgstr "Previous"
+
 msgid "ProvConnect association"
 msgstr "ProvConnect association"
 
 msgid "ProvConnect device"
 msgstr "ProvConnect device"
+
+msgid "ProvConnect device pages"
+msgstr "ProvConnect device pages"
+
+msgid "ProvConnect devices and their GLPI matching results"
+msgstr "ProvConnect devices and their GLPI matching results"
 
 msgid "ProvConnect incident #%d"
 msgstr "ProvConnect incident #%d"
@@ -414,6 +429,9 @@ msgstr "Recent tracked tickets"
 
 msgid "Recovery could not be applied to the new ticket."
 msgstr "Recovery could not be applied to the new ticket."
+
+msgid "Refresh from ProvConnect"
+msgstr "Refresh from ProvConnect"
 
 msgid "Registered"
 msgstr "Registered"
@@ -472,8 +490,8 @@ msgstr "Select at least one supported identification field."
 msgid "Server URL"
 msgstr "Server URL"
 
-msgid "Showing %1$d of %2$d ProvConnect devices returned by the API."
-msgstr "Showing %1$d of %2$d ProvConnect devices returned by the API."
+msgid "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
+msgstr "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
 
 msgid "Status"
 msgstr "Status"
@@ -516,6 +534,9 @@ msgstr "The associated GLPI computer is unavailable or cannot be updated in the 
 
 msgid "The computer is unavailable or cannot be updated."
 msgstr "The computer is unavailable or cannot be updated."
+
+msgid "The configured manager changed during retrieval. Reload the page and try again."
+msgstr "The configured manager changed during retrieval. Reload the page and try again."
 
 msgid "The configured manager changed during synchronization. No associations were changed."
 msgstr "The configured manager changed during synchronization. No associations were changed."

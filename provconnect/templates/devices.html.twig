@@ -21,9 +21,10 @@
         <output class="alert alert-danger d-block" aria-live="polite">{{ error }}</output>
     {% else %}
         <output class="alert alert-info d-block" aria-live="polite">
-            {{ __('Showing %1$d of %2$d ProvConnect devices returned by the API.', 'provconnect')|format(rows|length, total_rows) }}
+            {{ __('Showing %1$d–%2$d of %3$d matching ProvConnect devices.', 'provconnect')|format(device_pagination.first, device_pagination.last, device_pagination.total) }}
             {{ status_message }}
         </output>
+        <a href="{{ refresh_url }}" class="btn btn-outline-secondary mb-3">{{ __('Refresh from ProvConnect', 'provconnect') }}</a>
         {% if can_update %}
             <form method="post" action="{{ form_url }}" class="mb-3">
                 {% if needs_csrf_token %}
@@ -66,6 +67,7 @@
                                 {% if can_update %}
                                     <label for="manual-computer" class="form-label">{{ __('Select GLPI computer (%d choices)', 'provconnect')|format(computers|length) }}</label>
                                     <select id="manual-computer" name="computer_id" form="manual-association" class="form-select" required><option value="">{{ __('Choose a computer', 'provconnect') }}</option>{% for computer in computers %}<option value="{{ computer['id'] }}">{{ computer['name'] }} (#{{ computer['id'] }})</option>{% endfor %}</select>
+                                    {% include '@provconnect/pagination.html.twig' with {page: computer_pagination, label: __('GLPI computer choices', 'provconnect')} only %}
                                 {% endif %}
                             </fieldset>
                         </div>
@@ -89,7 +91,7 @@
         {% endif %}
         <div class="table-responsive">
             <table class="table table-striped">
-                <caption>{{ __('Live ProvConnect devices and their GLPI matching results', 'provconnect') }}</caption>
+                <caption>{{ __('ProvConnect devices and their GLPI matching results', 'provconnect') }}</caption>
                 <thead><tr><th scope="col">{{ __('Hostname', 'provconnect') }}</th><th scope="col">{{ __('IP address', 'provconnect') }}</th><th scope="col">{{ __('MAC address', 'provconnect') }}</th><th scope="col">{{ __('BIOS serial', 'provconnect') }}</th><th scope="col">{{ __('Agent identifier', 'provconnect') }}</th><th scope="col">{{ __('GLPI computer', 'provconnect') }}</th><th scope="col">{{ __('Status', 'provconnect') }}</th><th scope="col">{{ __('Details', 'provconnect') }}</th></tr></thead>
                 <tbody>
                     {% if rows is empty %}<tr><td colspan="8">{{ __('No devices match these filters.', 'provconnect') }}</td></tr>{% endif %}
@@ -129,5 +131,6 @@
                 </tbody>
             </table>
         </div>
+        {% include '@provconnect/pagination.html.twig' with {page: device_pagination, label: __('ProvConnect device pages', 'provconnect')} only %}
     {% endif %}
 </div>

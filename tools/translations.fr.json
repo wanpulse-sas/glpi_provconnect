@@ -423,5 +423,14 @@
   "Enter a reachable HTTPS callback URL and save.": "Saisissez une URL de rappel HTTPS accessible, puis enregistrez.",
   "Enter the API key for this ProvConnect username.": "Saisissez la clé API de cet utilisateur ProvConnect.",
   "Leave this field blank to keep the saved key.": "Laissez ce champ vide pour conserver la clé enregistrée.",
-  "Re-enter a new key after testing it.": "Saisissez à nouveau une nouvelle clé après l’avoir testée."
+  "Re-enter a new key after testing it.": "Saisissez à nouveau une nouvelle clé après l’avoir testée.",
+  "GLPI computer choices": "Choix des ordinateurs GLPI",
+  "Next": "Suivant",
+  "Page %1$d of %2$d": "Page %1$d sur %2$d",
+  "Previous": "Précédent",
+  "ProvConnect device pages": "Pages des appareils ProvConnect",
+  "ProvConnect devices and their GLPI matching results": "Appareils ProvConnect et résultats de leur association dans GLPI",
+  "Refresh from ProvConnect": "Actualiser depuis ProvConnect",
+  "Showing %1$d–%2$d of %3$d matching ProvConnect devices.": "Affichage des appareils ProvConnect %1$d à %2$d sur %3$d résultats.",
+  "The configured manager changed during retrieval. Reload the page and try again.": "Le manager configuré a changé pendant le chargement. Rechargez la page et réessayez."
 }

@@ -220,6 +220,9 @@ msgstr "Les ordinateurs existants sont associés selon les critères d’identif
 msgid "GLPI computer"
 msgstr "Ordinateur GLPI"
 
+msgid "GLPI computer choices"
+msgstr "Choix des ordinateurs GLPI"
+
 msgid "GLPI encryption key support"
 msgstr "Prise en charge de la clé de chiffrement GLPI"
 
@@ -286,9 +289,6 @@ msgstr "Associer les appareils sélectionnés"
 msgid "Linked"
 msgstr "Associé"
 
-msgid "Live ProvConnect devices and their GLPI matching results"
-msgstr "Appareils ProvConnect et résultats du rapprochement GLPI"
-
 msgid "MAC address"
 msgstr "Adresse MAC"
 
@@ -346,6 +346,9 @@ msgstr "Plusieurs appareils ProvConnect correspondent à ces critères pour cet 
 msgid "More than one computer has this agent identifier."
 msgstr "Plusieurs ordinateurs possèdent cet identifiant d’agent."
 
+msgid "Next"
+msgstr "Suivant"
+
 msgid "No API key saved"
 msgstr "Aucune clé API enregistrée"
 
@@ -370,17 +373,29 @@ msgstr "Ouvrir dans ProvConnect (nouvel onglet)"
 msgid "Order devices"
 msgstr "Trier les appareils"
 
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d sur %2$d"
+
 msgid "Potential matches first, then name"
 msgstr "Correspondances potentielles en premier, puis par nom"
 
 msgid "Preview only. Associations have not been changed."
 msgstr "Aperçu uniquement. Les associations n’ont pas été modifiées."
 
+msgid "Previous"
+msgstr "Précédent"
+
 msgid "ProvConnect association"
 msgstr "Association ProvConnect"
 
 msgid "ProvConnect device"
 msgstr "Appareil ProvConnect"
+
+msgid "ProvConnect device pages"
+msgstr "Pages des appareils ProvConnect"
+
+msgid "ProvConnect devices and their GLPI matching results"
+msgstr "Appareils ProvConnect et résultats de leur association dans GLPI"
 
 msgid "ProvConnect incident #%d"
 msgstr "Incident ProvConnect n°%d"
@@ -414,6 +429,9 @@ msgstr "Tickets suivis récents"
 
 msgid "Recovery could not be applied to the new ticket."
 msgstr "Le retour à la normale n’a pas pu être appliqué au nouveau ticket."
+
+msgid "Refresh from ProvConnect"
+msgstr "Actualiser depuis ProvConnect"
 
 msgid "Registered"
 msgstr "Inscrit"
@@ -472,8 +490,8 @@ msgstr "Sélectionnez au moins un critère d’identification pris en charge."
 msgid "Server URL"
 msgstr "URL du serveur"
 
-msgid "Showing %1$d of %2$d ProvConnect devices returned by the API."
-msgstr "%1$d appareils affichés sur %2$d renvoyés par l’API ProvConnect."
+msgid "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
+msgstr "Affichage des appareils ProvConnect %1$d à %2$d sur %3$d résultats."
 
 msgid "Status"
 msgstr "État"
@@ -516,6 +534,9 @@ msgstr "L’ordinateur GLPI associé est indisponible ou ne peut pas être modif
 
 msgid "The computer is unavailable or cannot be updated."
 msgstr "L’ordinateur est indisponible ou ne peut pas être modifié."
+
+msgid "The configured manager changed during retrieval. Reload the page and try again."
+msgstr "Le manager configuré a changé pendant le chargement. Rechargez la page et réessayez."
 
 msgid "The configured manager changed during synchronization. No associations were changed."
 msgstr "Le manager configuré a changé pendant la synchronisation. Aucune association n’a été modifiée."

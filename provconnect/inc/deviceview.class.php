@@ -11,12 +11,20 @@ final class PluginProvconnectDeviceview
         return $search === '' || mb_stripos($text, $search, 0, 'UTF-8') !== false;
     }
 
+    public static function searchText(array $row): string
+    {
+        return implode(' ', [$row['hostname'], $row['ip'], $row['mac'], $row['serial'], $row['guid'], $row['computer']['name'] ?? '']);
+    }
+
+    public static function matches(string $text, string $status, string $search, string $filter): bool
+    {
+        return ($filter === '' || $status === $filter) && self::contains($text, $search);
+    }
+
     public static function rows(array $rows, string $search, string $status, string $sort): array
     {
         $rows = array_values(array_filter($rows, static function (array $row) use ($search, $status): bool {
-            $text = implode(' ', [$row['hostname'], $row['ip'], $row['mac'], $row['serial'], $row['guid'],
-                $row['computer']['name'] ?? '']);
-            return ($status === '' || $row['status'] === $status) && self::contains($text, $search);
+            return self::matches(self::searchText($row), $row['status'], $search, $status);
         }));
         $priority = array_flip(self::STATUSES);
         usort($rows, static function (array $left, array $right) use ($sort, $priority): int {
