@@ -138,7 +138,9 @@
     computerPicker?.addEventListener('change', showSelectedDevice);
 
     document.querySelectorAll('[data-matching-form]').forEach(form => form.addEventListener('submit', () => {
-        form.action = preserveFilters(form.action);
+        // A submit button named "action" shadows the form's action property.
+        const target = preserveFilters(form.getAttribute('action'));
+        form.setAttribute('action', target.href);
     }));
     refreshLink?.addEventListener('click', () => {
         const target = preserveFilters(refreshLink.href);
