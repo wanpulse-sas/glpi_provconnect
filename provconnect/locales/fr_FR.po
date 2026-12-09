@@ -7,6 +7,9 @@ msgstr ". Seuls les ordinateurs directement rattachés à cette entité sont rap
 msgid "A legacy identifier exists. Run automatic matching to verify its manager association."
 msgstr "Un ancien identifiant existe. Lancez le rapprochement automatique pour vérifier son association au manager."
 
+msgid "A unique GLPI computer is ready to be associated."
+msgstr "Un seul ordinateur GLPI correspond et peut être associé."
+
 msgid "A valid HTTPS Manager URL is required."
 msgstr "Une URL HTTPS valide du Manager est requise."
 
@@ -25,9 +28,6 @@ msgstr "Accès refusé. Vérifiez les droits du compte et la politique d’accè
 msgid "Actions"
 msgstr "Actions"
 
-msgid "Agent identifier"
-msgstr "Identifiant de l’agent"
-
 msgid "Agent identifier:"
 msgstr "Identifiant de l’agent :"
 
@@ -37,9 +37,6 @@ msgstr "Tous les champs sélectionnés sont requis (ET). Les adresses MAC sont c
 msgid "All selected identification fields match uniquely."
 msgstr "Tous les critères d’identification sélectionnés correspondent de façon unique."
 
-msgid "All statuses"
-msgstr "Tous les états"
-
 msgid "Allow automatic matching"
 msgstr "Autoriser l’association automatique"
 
@@ -48,6 +45,9 @@ msgstr "Ambigu"
 
 msgid "An earlier selection is active in this entity. Save this rule to use the shared actions."
 msgstr "Une sélection antérieure est active dans cette entité. Enregistrez cette règle pour utiliser les actions partagées."
+
+msgid "An existing association or a failed update needs review."
+msgstr "Une association existante ou une mise à jour en échec nécessite une vérification."
 
 msgid "Another device matching run is already in progress."
 msgstr "Un autre rapprochement d’appareils est déjà en cours."
@@ -60,6 +60,9 @@ msgstr "Un autre import d’inventaire est en cours."
 
 msgid "Another synchronization is updating this computer. Refresh and try again."
 msgstr "Une autre synchronisation modifie cet ordinateur. Actualisez puis réessayez."
+
+msgid "Association options"
+msgstr "Options d’association"
 
 msgid "Association unavailable for the configured manager"
 msgstr "Association indisponible pour le manager configuré"
@@ -76,20 +79,35 @@ msgstr "Paramètres d’identification automatique"
 msgid "Automatic identification settings saved. Existing associations are preserved."
 msgstr "Critères d’identification automatique enregistrés. Les associations existantes sont conservées."
 
-msgid "Automatic matching completed. See each result below."
-msgstr "Rapprochement automatique terminé. Consultez les résultats ci-dessous."
+msgid "Automatic matching completed."
+msgstr "Le rapprochement automatique est terminé."
+
+msgid "Automatic matching for all devices"
+msgstr "Rapprochement automatique de tous les appareils"
+
+msgid "Automatic matching for this device"
+msgstr "Rapprochement automatique de cet appareil"
 
 msgid "Automatic matching is allowed for this device again."
 msgstr "L’association automatique est de nouveau autorisée pour cet appareil."
 
+msgid "Automatic matching is disabled for this device."
+msgstr "Le rapprochement automatique est désactivé pour cet appareil."
+
+msgid "Automatic matching processes all devices in scope."
+msgstr "Le rapprochement automatique traite tous les appareils accessibles."
+
 msgid "Automatically match existing computers"
 msgstr "Rapprocher automatiquement les ordinateurs existants"
 
-msgid "BIOS serial"
-msgstr "Numéro de série BIOS"
-
 msgid "BIOS serial number"
 msgstr "Numéro de série du BIOS"
+
+msgid "Choose a ProvConnect device first."
+msgstr "Sélectionnez d’abord un appareil ProvConnect."
+
+msgid "Choose a ProvConnect device, then select its GLPI computer and save the association."
+msgstr "Sélectionnez un appareil ProvConnect, puis choisissez l’ordinateur GLPI correspondant et enregistrez l’association."
 
 msgid "Choose a computer"
 msgstr "Choisir un ordinateur"
@@ -103,8 +121,8 @@ msgstr "Choisissez un appareil et un ordinateur GLPI."
 msgid "Choose an existing computer in the active entity."
 msgstr "Choisissez un ordinateur existant dans l’entité active."
 
-msgid "Clear searches and filters"
-msgstr "Effacer les recherches et les filtres"
+msgid "Choose the GLPI computer to associate"
+msgstr "Choisir l’ordinateur GLPI à associer"
 
 msgid "Computer identification changed during synchronization."
 msgstr "L’identification de l’ordinateur a changé pendant la synchronisation."
@@ -142,9 +160,6 @@ msgstr "Créer un ticket"
 msgid "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
 msgstr "Créés : %d. Résolus : %d. Ignorés ou en échec : %d. Consultez le journal ProvConnect en cas d’échec."
 
-msgid "Details"
-msgstr "Détails"
-
 msgid "Device excluded from automatic matching."
 msgstr "Appareil exclu de l’association automatique."
 
@@ -152,16 +167,16 @@ msgid "Device matching"
 msgstr "Association des appareils"
 
 msgid "Device name (A–Z)"
-msgstr "Nom de lâ€™appareil (Aâ€“Z)"
+msgstr "Nom de l’appareil (A–Z)"
 
 msgid "Device retrieval timed out. No associations were changed."
 msgstr "Délai de récupération des appareils dépassé. Aucune association n’a été modifiée."
 
-msgid "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
-msgstr "La recherche et lâ€™Ã©tat filtrent aussi les rÃ©sultats ci-dessous. Les appareils prÃªts apparaissent en premier, puis les noms sont triÃ©s de A Ã  Z dans chaque Ã©tat. Le rapprochement automatique traite tous les appareils."
-
 msgid "Device unlinked and excluded from automatic matching."
 msgstr "Appareil dissocié et exclu du rapprochement automatique."
+
+msgid "Devices matching the filters"
+msgstr "Appareils correspondant aux filtres"
 
 msgid "Disconnect"
 msgstr "Déconnecter"
@@ -211,17 +226,11 @@ msgstr "Identifiant d’agent existant."
 msgid "Existing association."
 msgstr "Association existante."
 
-msgid "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
-msgstr "Les associations existantes sont prioritaires. Tous les critères sélectionnés doivent correspondre pour une nouvelle association automatique. Les valeurs manquantes et les résultats ambigus restent sans association. Les adresses IP sont informatives."
-
 msgid "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
 msgstr "Les ordinateurs existants sont associés selon les critères d’identification. Les nouveaux ordinateurs reçoivent l’inventaire technique disponible dans ProvConnect."
 
 msgid "GLPI computer"
 msgstr "Ordinateur GLPI"
-
-msgid "GLPI computer choices"
-msgstr "Choix des ordinateurs GLPI"
 
 msgid "GLPI encryption key support"
 msgstr "Prise en charge de la clé de chiffrement GLPI"
@@ -234,12 +243,6 @@ msgstr "URL du webhook GLPI accessible depuis le Manager"
 
 msgid "HTTPS URL required"
 msgstr "URL HTTPS requise"
-
-msgid "Hostname"
-msgstr "Nom de machine"
-
-msgid "IP address"
-msgstr "Adresse IP"
 
 msgid "Incident #"
 msgstr "Incident n°"
@@ -283,9 +286,6 @@ msgstr "Dernière réception réussie"
 msgid "Leave this field blank to keep the saved key."
 msgstr "Laissez ce champ vide pour conserver la clé enregistrée."
 
-msgid "Link selected devices"
-msgstr "Associer les appareils sélectionnés"
-
 msgid "Linked"
 msgstr "Associé"
 
@@ -301,20 +301,17 @@ msgstr "API du manager"
 msgid "Manual association"
 msgstr "Association manuelle"
 
+msgid "Manual association saved."
+msgstr "L’association manuelle a été enregistrée."
+
+msgid "Manual association was not saved. Check the selected device."
+msgstr "L’association manuelle n’a pas été enregistrée. Vérifiez l’appareil sélectionné."
+
 msgid "Manual association."
 msgstr "Association manuelle."
 
 msgid "Manual association. Replaced the association from the previous manager."
 msgstr "Association manuelle. L’association de l’ancien manager a été remplacée."
-
-msgid "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
-msgstr "L’association manuelle ignore les critères d’identification. Les associations existantes sont conservées sauf remplacement explicite d’une association de l’ancien manager."
-
-msgid "Manual matching completed. See the selected device below."
-msgstr "Rapprochement manuel terminé. Consultez l’appareil sélectionné ci-dessous."
-
-msgid "Manual matching processed. Check the selected device result below."
-msgstr "Rapprochement manuel traité. Vérifiez le résultat de l’appareil sélectionné ci-dessous."
 
 msgid "Matching status"
 msgstr "État du rapprochement"
@@ -346,11 +343,14 @@ msgstr "Plusieurs appareils ProvConnect correspondent à ces critères pour cet 
 msgid "More than one computer has this agent identifier."
 msgstr "Plusieurs ordinateurs possèdent cet identifiant d’agent."
 
-msgid "Next"
-msgstr "Suivant"
-
 msgid "No API key saved"
 msgstr "Aucune clé API enregistrée"
+
+msgid "No GLPI computer matches the selected identification criteria."
+msgstr "Aucun ordinateur GLPI ne remplit les critères d’identification sélectionnés."
+
+msgid "No GLPI computers match this search."
+msgstr "Aucun ordinateur GLPI ne correspond à cette recherche."
 
 msgid "No computer satisfies every selected criterion in this entity."
 msgstr "Aucun ordinateur de cette entité ne correspond à tous les critères sélectionnés."
@@ -370,32 +370,14 @@ msgstr "Non inscrit"
 msgid "Open in ProvConnect (new tab)"
 msgstr "Ouvrir dans ProvConnect (nouvel onglet)"
 
-msgid "Order devices"
-msgstr "Trier les appareils"
-
-msgid "Page %1$d of %2$d"
-msgstr "Page %1$d sur %2$d"
-
 msgid "Potential matches first, then name"
 msgstr "Correspondances potentielles en premier, puis par nom"
-
-msgid "Preview only. Associations have not been changed."
-msgstr "Aperçu uniquement. Les associations n’ont pas été modifiées."
-
-msgid "Previous"
-msgstr "Précédent"
 
 msgid "ProvConnect association"
 msgstr "Association ProvConnect"
 
 msgid "ProvConnect device"
 msgstr "Appareil ProvConnect"
-
-msgid "ProvConnect device pages"
-msgstr "Pages des appareils ProvConnect"
-
-msgid "ProvConnect devices and their GLPI matching results"
-msgstr "Appareils ProvConnect et résultats de leur association dans GLPI"
 
 msgid "ProvConnect incident #%d"
 msgstr "Incident ProvConnect n°%d"
@@ -422,7 +404,7 @@ msgid "Re-enter a new key after testing it."
 msgstr "Saisissez à nouveau une nouvelle clé après l’avoir testée."
 
 msgid "Ready"
-msgstr "Prêt"
+msgstr "Prêt à associer"
 
 msgid "Recent tracked tickets"
 msgstr "Tickets suivis récents"
@@ -451,6 +433,9 @@ msgstr "Règle :"
 msgid "Save"
 msgstr "Enregistrer"
 
+msgid "Save association"
+msgstr "Enregistrer l’association"
+
 msgid "Save identification settings"
 msgstr "Enregistrer les critères d’identification"
 
@@ -472,17 +457,11 @@ msgstr "L’enregistrement inscrit le webhook HTTPS à l’aide de la clé API d
 msgid "Search computer name in this entity"
 msgstr "Rechercher un nom d’ordinateur dans cette entité"
 
-msgid "Search each side, update the choices, then select the device and computer to link."
-msgstr "Effectuez une recherche de chaque côté, actualisez les choix, puis sélectionnez l’appareil et l’ordinateur à associer."
-
 msgid "Search name, IP, MAC, BIOS serial or identifier"
 msgstr "Rechercher un nom, une IP, une MAC, un numéro BIOS ou un identifiant"
 
-msgid "Select GLPI computer (%d choices)"
-msgstr "Sélectionner l’ordinateur GLPI (%d choix)"
-
-msgid "Select ProvConnect device (%d choices)"
-msgstr "Sélectionner l’appareil ProvConnect (%d choix)"
+msgid "Select at least one matching status to show devices."
+msgstr "Sélectionnez au moins un état du rapprochement pour afficher les appareils."
 
 msgid "Select at least one supported identification field."
 msgstr "Sélectionnez au moins un critère d’identification pris en charge."
@@ -490,11 +469,8 @@ msgstr "Sélectionnez au moins un critère d’identification pris en charge."
 msgid "Server URL"
 msgstr "URL du serveur"
 
-msgid "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
-msgstr "Affichage des appareils ProvConnect %1$d à %2$d sur %3$d résultats."
-
-msgid "Status"
-msgstr "État"
+msgid "Several devices or computers satisfy the identification criteria."
+msgstr "Plusieurs appareils ou ordinateurs satisfont aux critères d’identification."
 
 msgid "Synchronize now"
 msgstr "Synchroniser maintenant"
@@ -598,6 +574,12 @@ msgstr "Cet ordinateur possède déjà une autre association. Pour une associati
 msgid "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
 msgstr "Cet ordinateur est associé à un autre appareil ou manager. Seules les associations d’un ancien manager peuvent être remplacées avec la case dédiée."
 
+msgid "This device already has an association. Review its status and available actions."
+msgstr "Cet appareil est déjà associé. Consultez son état et les actions disponibles."
+
+msgid "This device is already associated with a GLPI computer."
+msgstr "Cet appareil est déjà associé à un ordinateur GLPI."
+
 msgid "This device list exceeds the 10,000-device interactive limit. No associations were changed."
 msgstr "La liste dépasse la limite interactive de 10 000 appareils. Aucune association n’a été modifiée."
 
@@ -681,9 +663,6 @@ msgstr "Mettez à jour le gestionnaire ProvConnect pour modifier les actions de 
 
 msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
 msgstr "Mettez d’abord à jour et activez le plugin proVconnect dans Configuration > Plugins."
-
-msgid "Update choices"
-msgstr "Actualiser les choix"
 
 msgid "User API key"
 msgstr "Clé API utilisateur"

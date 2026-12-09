@@ -7,6 +7,9 @@ msgstr ". Only computers directly in this entity are matched. Change the active 
 msgid "A legacy identifier exists. Run automatic matching to verify its manager association."
 msgstr "A legacy identifier exists. Run automatic matching to verify its manager association."
 
+msgid "A unique GLPI computer is ready to be associated."
+msgstr "A unique GLPI computer is ready to be associated."
+
 msgid "A valid HTTPS Manager URL is required."
 msgstr "A valid HTTPS Manager URL is required."
 
@@ -25,9 +28,6 @@ msgstr "Access denied. Check the account permissions and API access policy."
 msgid "Actions"
 msgstr "Actions"
 
-msgid "Agent identifier"
-msgstr "Agent identifier"
-
 msgid "Agent identifier:"
 msgstr "Agent identifier:"
 
@@ -37,9 +37,6 @@ msgstr "All selected fields are required (AND). MAC addresses are compared with 
 msgid "All selected identification fields match uniquely."
 msgstr "All selected identification fields match uniquely."
 
-msgid "All statuses"
-msgstr "All statuses"
-
 msgid "Allow automatic matching"
 msgstr "Allow automatic matching"
 
@@ -48,6 +45,9 @@ msgstr "Ambiguous"
 
 msgid "An earlier selection is active in this entity. Save this rule to use the shared actions."
 msgstr "An earlier selection is active in this entity. Save this rule to use the shared actions."
+
+msgid "An existing association or a failed update needs review."
+msgstr "An existing association or a failed update needs review."
 
 msgid "Another device matching run is already in progress."
 msgstr "Another device matching run is already in progress."
@@ -60,6 +60,9 @@ msgstr "Another inventory import is running."
 
 msgid "Another synchronization is updating this computer. Refresh and try again."
 msgstr "Another synchronization is updating this computer. Refresh and try again."
+
+msgid "Association options"
+msgstr "Association options"
 
 msgid "Association unavailable for the configured manager"
 msgstr "Association unavailable for the configured manager"
@@ -76,20 +79,35 @@ msgstr "Automatic identification settings"
 msgid "Automatic identification settings saved. Existing associations are preserved."
 msgstr "Automatic identification settings saved. Existing associations are preserved."
 
-msgid "Automatic matching completed. See each result below."
-msgstr "Automatic matching completed. See each result below."
+msgid "Automatic matching completed."
+msgstr "Automatic matching completed."
+
+msgid "Automatic matching for all devices"
+msgstr "Automatic matching for all devices"
+
+msgid "Automatic matching for this device"
+msgstr "Automatic matching for this device"
 
 msgid "Automatic matching is allowed for this device again."
 msgstr "Automatic matching is allowed for this device again."
 
+msgid "Automatic matching is disabled for this device."
+msgstr "Automatic matching is disabled for this device."
+
+msgid "Automatic matching processes all devices in scope."
+msgstr "Automatic matching processes all devices in scope."
+
 msgid "Automatically match existing computers"
 msgstr "Automatically match existing computers"
 
-msgid "BIOS serial"
-msgstr "BIOS serial"
-
 msgid "BIOS serial number"
 msgstr "BIOS serial number"
+
+msgid "Choose a ProvConnect device first."
+msgstr "Choose a ProvConnect device first."
+
+msgid "Choose a ProvConnect device, then select its GLPI computer and save the association."
+msgstr "Choose a ProvConnect device, then select its GLPI computer and save the association."
 
 msgid "Choose a computer"
 msgstr "Choose a computer"
@@ -103,8 +121,8 @@ msgstr "Choose a device and a GLPI computer."
 msgid "Choose an existing computer in the active entity."
 msgstr "Choose an existing computer in the active entity."
 
-msgid "Clear searches and filters"
-msgstr "Clear searches and filters"
+msgid "Choose the GLPI computer to associate"
+msgstr "Choose the GLPI computer to associate"
 
 msgid "Computer identification changed during synchronization."
 msgstr "Computer identification changed during synchronization."
@@ -142,9 +160,6 @@ msgstr "Create ticket"
 msgid "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
 msgstr "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
 
-msgid "Details"
-msgstr "Details"
-
 msgid "Device excluded from automatic matching."
 msgstr "Device excluded from automatic matching."
 
@@ -157,11 +172,11 @@ msgstr "Device name (A–Z)"
 msgid "Device retrieval timed out. No associations were changed."
 msgstr "Device retrieval timed out. No associations were changed."
 
-msgid "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
-msgstr "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
-
 msgid "Device unlinked and excluded from automatic matching."
 msgstr "Device unlinked and excluded from automatic matching."
+
+msgid "Devices matching the filters"
+msgstr "Devices matching the filters"
 
 msgid "Disconnect"
 msgstr "Disconnect"
@@ -211,17 +226,11 @@ msgstr "Existing agent identifier."
 msgid "Existing association."
 msgstr "Existing association."
 
-msgid "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
-msgstr "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
-
 msgid "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
 msgstr "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
 
 msgid "GLPI computer"
 msgstr "GLPI computer"
-
-msgid "GLPI computer choices"
-msgstr "GLPI computer choices"
 
 msgid "GLPI encryption key support"
 msgstr "GLPI encryption key support"
@@ -234,12 +243,6 @@ msgstr "GLPI webhook URL reachable from the Manager"
 
 msgid "HTTPS URL required"
 msgstr "HTTPS URL required"
-
-msgid "Hostname"
-msgstr "Hostname"
-
-msgid "IP address"
-msgstr "IP address"
 
 msgid "Incident #"
 msgstr "Incident #"
@@ -283,9 +286,6 @@ msgstr "Last successful delivery"
 msgid "Leave this field blank to keep the saved key."
 msgstr "Leave this field blank to keep the saved key."
 
-msgid "Link selected devices"
-msgstr "Link selected devices"
-
 msgid "Linked"
 msgstr "Linked"
 
@@ -301,20 +301,17 @@ msgstr "Manager API"
 msgid "Manual association"
 msgstr "Manual association"
 
+msgid "Manual association saved."
+msgstr "Manual association saved."
+
+msgid "Manual association was not saved. Check the selected device."
+msgstr "Manual association was not saved. Check the selected device."
+
 msgid "Manual association."
 msgstr "Manual association."
 
 msgid "Manual association. Replaced the association from the previous manager."
 msgstr "Manual association. Replaced the association from the previous manager."
-
-msgid "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
-msgstr "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
-
-msgid "Manual matching completed. See the selected device below."
-msgstr "Manual matching completed. See the selected device below."
-
-msgid "Manual matching processed. Check the selected device result below."
-msgstr "Manual matching processed. Check the selected device result below."
 
 msgid "Matching status"
 msgstr "Matching status"
@@ -346,11 +343,14 @@ msgstr "More than one ProvConnect device satisfies these criteria for the comput
 msgid "More than one computer has this agent identifier."
 msgstr "More than one computer has this agent identifier."
 
-msgid "Next"
-msgstr "Next"
-
 msgid "No API key saved"
 msgstr "No API key saved"
+
+msgid "No GLPI computer matches the selected identification criteria."
+msgstr "No GLPI computer matches the selected identification criteria."
+
+msgid "No GLPI computers match this search."
+msgstr "No GLPI computers match this search."
 
 msgid "No computer satisfies every selected criterion in this entity."
 msgstr "No computer satisfies every selected criterion in this entity."
@@ -370,32 +370,14 @@ msgstr "Not registered"
 msgid "Open in ProvConnect (new tab)"
 msgstr "Open in ProvConnect (new tab)"
 
-msgid "Order devices"
-msgstr "Order devices"
-
-msgid "Page %1$d of %2$d"
-msgstr "Page %1$d of %2$d"
-
 msgid "Potential matches first, then name"
 msgstr "Potential matches first, then name"
-
-msgid "Preview only. Associations have not been changed."
-msgstr "Preview only. Associations have not been changed."
-
-msgid "Previous"
-msgstr "Previous"
 
 msgid "ProvConnect association"
 msgstr "ProvConnect association"
 
 msgid "ProvConnect device"
 msgstr "ProvConnect device"
-
-msgid "ProvConnect device pages"
-msgstr "ProvConnect device pages"
-
-msgid "ProvConnect devices and their GLPI matching results"
-msgstr "ProvConnect devices and their GLPI matching results"
 
 msgid "ProvConnect incident #%d"
 msgstr "ProvConnect incident #%d"
@@ -451,6 +433,9 @@ msgstr "Rule:"
 msgid "Save"
 msgstr "Save"
 
+msgid "Save association"
+msgstr "Save association"
+
 msgid "Save identification settings"
 msgstr "Save identification settings"
 
@@ -472,17 +457,11 @@ msgstr "Saving registers the HTTPS webhook with a Manager administrator API key.
 msgid "Search computer name in this entity"
 msgstr "Search computer name in this entity"
 
-msgid "Search each side, update the choices, then select the device and computer to link."
-msgstr "Search each side, update the choices, then select the device and computer to link."
-
 msgid "Search name, IP, MAC, BIOS serial or identifier"
 msgstr "Search name, IP, MAC, BIOS serial or identifier"
 
-msgid "Select GLPI computer (%d choices)"
-msgstr "Select GLPI computer (%d choices)"
-
-msgid "Select ProvConnect device (%d choices)"
-msgstr "Select ProvConnect device (%d choices)"
+msgid "Select at least one matching status to show devices."
+msgstr "Select at least one matching status to show devices."
 
 msgid "Select at least one supported identification field."
 msgstr "Select at least one supported identification field."
@@ -490,11 +469,8 @@ msgstr "Select at least one supported identification field."
 msgid "Server URL"
 msgstr "Server URL"
 
-msgid "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
-msgstr "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
-
-msgid "Status"
-msgstr "Status"
+msgid "Several devices or computers satisfy the identification criteria."
+msgstr "Several devices or computers satisfy the identification criteria."
 
 msgid "Synchronize now"
 msgstr "Synchronize now"
@@ -598,6 +574,12 @@ msgstr "This computer already has a different association. For a link from an ol
 msgid "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
 msgstr "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
 
+msgid "This device already has an association. Review its status and available actions."
+msgstr "This device already has an association. Review its status and available actions."
+
+msgid "This device is already associated with a GLPI computer."
+msgstr "This device is already associated with a GLPI computer."
+
 msgid "This device list exceeds the 10,000-device interactive limit. No associations were changed."
 msgstr "This device list exceeds the 10,000-device interactive limit. No associations were changed."
 
@@ -681,9 +663,6 @@ msgstr "Update ProvConnect Manager to edit shared monitoring actions."
 
 msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
 msgstr "Update and enable the proVconnect plugin in Setup > Plugins first."
-
-msgid "Update choices"
-msgstr "Update choices"
 
 msgid "User API key"
 msgstr "User API key"

@@ -34,6 +34,11 @@ try {
         $token = [regex]::Match($initial.Content, 'name=["'']_glpi_csrf_token["''][^>]*value=["'']([^"'']+)').Groups[1].Value
         if ($token) { $body['_glpi_csrf_token'] = $token }
         $null = Invoke-WebRequest "$base/front/login.php" -Method Post -WebSession $session -Body $body
+        $asset = if ($version -eq '10') { 'public/js/device-matching.js' } else { 'js/device-matching.js' }
+        $script = Invoke-WebRequest "$base/marketplace/provconnect/$asset" -WebSession $session -SkipHttpErrorCheck
+        if ($script.StatusCode -ne 200 -or !$script.Content.Contains('showSelectedDevice')) {
+            throw "GLPI $version did not serve the Device Matching script"
+        }
         foreach ($fixture in $fixtures) {
             $r = Invoke-WebRequest "$base/marketplace/provconnect/front/$fixture" -WebSession $session -SkipHttpErrorCheck
             $text = [regex]::Replace($r.Content, '<[^>]+>', ' ') -replace '\s+', ' '

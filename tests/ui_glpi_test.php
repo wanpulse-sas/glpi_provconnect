@@ -1,8 +1,6 @@
 <?php
 
 use Glpi\Application\View\TemplateRenderer;
-use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\Cache\Psr16Cache;
 
 if (!defined('GLPI_ROOT')) {
     require __DIR__ . '/../../../inc/includes.php';
@@ -74,55 +72,57 @@ try {
         }
     }
     require_once Plugin::getPhpDir('provconnect') . '/inc/deviceview.class.php';
-    require_once Plugin::getPhpDir('provconnect') . '/inc/matchingpage.class.php';
-    $builds = 0;
-    $buildMatchingPage = static function () use (&$builds): array {
-        $builds++;
-        $devices = [];
-        $computers = [];
-        for ($number = 1; $number <= 5105; $number++) {
-            $computers[] = ['id' => $number, 'name' => 'Workstation ' . $number];
-            $devices[] = [
-                'guid' => 'fixture-' . $number, 'hostname' => 'Device ' . $number,
-                'ip' => '', 'mac' => '', 'serial' => '', 'computer' => null, 'status' => 'Unmatched',
-            ];
-        }
-        $devices[5099]['status'] = 'Ready';
-        $devices[5099]['computer'] = $computers[5099];
-        return [$devices, $computers];
-    };
-    $matchingPage = new PluginProvconnectMatchingpage(new Psr16Cache(new ArrayAdapter()));
-    $query = ['search' => '', 'status' => '', 'sort' => 'name', 'page' => 1, 'computer_search' => '', 'computer_page' => 1];
-    $first = $matchingPage->load('matching', $query, $buildMatchingPage, false);
-    $last = $matchingPage->load('matching', array_replace($query, ['page' => 200, 'computer_page' => 2]), $buildMatchingPage, false);
-    $filtered = $matchingPage->load('matching', array_replace($query, [
-        'search' => 'workstation 5100', 'status' => 'Ready', 'sort' => 'potential',
-        'page' => 12, 'computer_search' => 'WORKSTATION 5100',
-    ]), $buildMatchingPage, false);
-    $priority = $matchingPage->load('matching', array_replace($query, ['sort' => 'potential']), $buildMatchingPage, false);
-    if ($builds !== 1 || count($first['devices']['items']) !== 50 || $first['devices']['total'] !== 5105
-        || $last['devices']['current'] !== 103 || $last['devices']['first'] !== 5101 || count($last['devices']['items']) !== 5
-        || $last['computers']['items'][0]['id'] !== 51 || $filtered['devices']['total'] !== 1 || $filtered['devices']['current'] !== 1
-        || $filtered['devices']['items'][0]['guid'] !== 'fixture-5100' || $filtered['computers']['items'][0]['id'] !== 5100
-        || $priority['devices']['items'][0]['guid'] !== 'fixture-5100') {
-        throw new RuntimeException('Matching pagination must use the whole result set and reuse the snapshot across navigation and filters.');
+    $rows = [
+        ['guid' => 'linked', 'hostname' => 'Poste associé', 'status' => 'Linked', 'reason' => 'Association existante.', 'search_text' => 'Poste associé',
+            'computer' => ['name' => 'Poste GLPI', 'id' => 28], 'linked_computer_id' => 28, 'matching_excluded' => false],
+        ['guid' => 'unmatched', 'hostname' => 'Autre poste', 'status' => 'Unmatched', 'reason' => 'Aucune correspondance.', 'search_text' => 'Autre poste',
+            'computer' => null, 'linked_computer_id' => 0, 'matching_excluded' => false],
+    ];
+    foreach ($rows as &$row) {
+        $row['actions'] = PluginProvconnectDeviceview::actions($row);
     }
-    $html = $renderer->render('@provconnect/pagination.html.twig', [
-        'page' => ['pages' => 103, 'current' => 2, 'previous_url' => 'devices.php?page=1&search=fixture',
-            'next_url' => 'devices.php?page=3&search=fixture'],
-        'label' => 'Devices',
-    ]);
+    unset($row);
+    $matchingView = [
+        'entity' => 1, 'entity_name' => 'Test entity', 'form_url' => 'devices.php', 'refresh_url' => 'devices.php?refresh=1',
+        'error' => '', 'notice' => '', 'status_message' => '', 'rows' => $rows, 'computers' => [], 'criteria' => [],
+        'fields' => [], 'status_descriptions' => PluginProvconnectDeviceview::statusDescriptions(),
+        'status_counts' => ['Unmatched' => 1, 'Linked' => 1], 'match_count' => 1, 'total_count' => 2, 'hostname_counts' => [],
+        'selected_statuses' => PluginProvconnectDeviceview::DEFAULT_STATUSES, 'keep_selection' => true, 'show_manual_association' => false,
+        'can_update' => true, 'needs_csrf_token' => true, 'search' => 'Équipement', 'sort' => 'name',
+        'computer_search' => 'Poste', 'manager_source' => '', 'selected_guid' => 'linked',
+        'computer_form_url' => '/front/computer.form.php', 'matching_script_url' => '../js/device-matching.js',
+    ];
+    $html = $renderer->render('@provconnect/devices.html.twig', $matchingView);
     $document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
     $xpath = new DOMXPath($document);
-    if ($xpath->evaluate('string(//nav/a[@rel="next"]/@href)') !== 'devices.php?page=3&search=fixture'
-        || $xpath->evaluate('string(//nav/a[@rel="prev"]/@href)') !== 'devices.php?page=1&search=fixture') {
-        throw new RuntimeException('Matching pagination links must retain the filters.');
+    $checkboxes = $xpath->query('//fieldset[@id="matching-status-filters"]//input[@type="checkbox"]');
+    $checked = [];
+    foreach ($checkboxes as $checkbox) {
+        if ($checkbox->hasAttribute('checked')) {
+            $checked[] = $checkbox->getAttribute('value');
+        }
     }
-    $matchingPage->load('matching', $query, $buildMatchingPage, true);
-    if ($builds !== 2) {
-        throw new RuntimeException('An explicit matching refresh must rebuild the snapshot.');
+    sort($checked);
+    if ($checkboxes->length !== 6 || $checked !== ['Ambiguous', 'Conflict', 'Unmatched']
+        || $xpath->query('//table | //form[@method="get"]')->length !== 0
+        || $xpath->query('//select[@id="manual-device" and @form="manual-association"]/option[@selected and @value="linked" and @data-actions="unlink_and_exclude"]')->length !== 1
+        || $xpath->query('//button[@form="manual-association" and @data-matching-action and @formnovalidate]')->length !== 3
+        || $xpath->query('//form[@id="manual-association"]/input[@name="_glpi_csrf_token"]')->length !== 1
+        || $xpath->query('//fieldset[@id="matching-computer-fields" and @disabled]//button[@value="manual" and @disabled]')->length !== 1
+        || strpos($html, 'Sélectionnez d’abord un appareil ProvConnect.') === false) {
+        throw new RuntimeException('Manual association must show device filters and actions together, guide computer selection and keep bulk matching separate.');
     }
-    echo 'Settings UI checks passed, including device matching pagination across 5,105 devices.';
+    $automatic = $xpath->query('//section[@aria-labelledby="automatic-matching-heading" and .//button[@value="match"]]')->item(0);
+    if ($automatic === null || $xpath->query('following-sibling::details[@id="manual-association-panel" and not(@open)]//form[@id="manual-association"]', $automatic)->length !== 1) {
+        throw new RuntimeException('Automatic matching must appear above the folded manual association form.');
+    }
+    $matchingView['show_manual_association'] = true;
+    $html = $renderer->render('@provconnect/devices.html.twig', $matchingView);
+    $document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+    if ((new DOMXPath($document))->query('//details[@id="manual-association-panel" and @open]')->length !== 1) {
+        throw new RuntimeException('Manual association must stay open after submitting a device action.');
+    }
+    echo 'Settings UI checks passed, including matching form order, default statuses and French labels.';
 } finally {
     Session::loadLanguage($language);
 }

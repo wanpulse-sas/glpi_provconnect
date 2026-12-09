@@ -23,7 +23,7 @@ foreach (['.tar', '.tar.gz', '.tar.gz.sha256'] as $suffix) {
     }
 }
 $archive = new PharData($base . '.tar');
-foreach (['setup.php', 'hook.php', 'provconnect.xml', 'logo.png', 'front/config.php', 'front/devices.php', 'front/monitoring.php', 'front/webhook.php'] as $file) {
+foreach (['setup.php', 'hook.php', 'provconnect.xml', 'logo.png', 'front/config.php', 'front/devices.php', 'front/monitoring.php', 'front/webhook.php', 'public/js/device-matching.js'] as $file) {
     $archive->addFile($plugin . '/' . $file, 'provconnect/' . $file);
 }
 foreach (['inc', 'templates', 'locales'] as $subdirectory) {

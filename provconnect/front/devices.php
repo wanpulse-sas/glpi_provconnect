@@ -14,10 +14,12 @@ if (!Plugin::isPluginActive('provconnect')) {
     http_response_code(403);
     exit;
 }
-foreach (['connection', 'config', 'matcher', 'devices', 'deviceview', 'matchingpage'] as $class) {
+foreach (['connection', 'config', 'matcher', 'devices', 'deviceview'] as $class) {
     require_once __DIR__ . '/../inc/' . $class . '.class.php';
 }
-$pages = [];
+$rows = [];
+$computers = [];
+$connection = ['server_url' => ''];
 $error = '';
 $applied = false;
 $manual = null;
@@ -26,14 +28,12 @@ $criteria = ['hostname'];
 $notice = '';
 $search = is_string($_GET['search'] ?? null) ? trim($_GET['search']) : '';
 $computerSearch = is_string($_GET['computer_search'] ?? null) ? trim($_GET['computer_search']) : '';
-$status = is_string($_GET['status'] ?? null) && in_array($_GET['status'], PluginProvconnectDeviceview::STATUSES, true) ? $_GET['status'] : '';
+$statuses = PluginProvconnectDeviceview::selectedStatuses($_GET['statuses'] ?? $_GET['status'] ?? null, ($_GET['filters_applied'] ?? null) === '1');
 $sort = is_string($_GET['sort'] ?? null) && array_key_exists($_GET['sort'], PluginProvconnectDeviceview::SORTS) ? $_GET['sort'] : 'potential';
 $entity = (int) Session::getActiveEntity();
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 $query = [
-    'search' => $search, 'computer_search' => $computerSearch, 'status' => $status, 'sort' => $sort,
-    'page' => filter_var($_GET['page'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 1,
-    'computer_page' => filter_var($_GET['computer_page'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 1,
+    'search' => $search, 'computer_search' => $computerSearch, 'statuses' => $statuses, 'sort' => $sort, 'filters_applied' => '1',
 ];
 try {
     if ($isPost) {
@@ -56,7 +56,6 @@ try {
             }
             $manual = ['guid' => strtolower(trim($_POST['device_guid'])), 'computer_id' => $id,
                 'replace_previous_manager' => ($_POST['replace_previous_manager'] ?? '') === '1'];
-            $notice = __('Manual matching processed. Check the selected device result below.', 'provconnect');
         } elseif (in_array($action, PluginProvconnectDevices::MATCHING_STATUS_ACTIONS, true)) {
             $guid = is_string($_POST['device_guid'] ?? null) ? strtolower(trim($_POST['device_guid'])) : '';
             $source = $_POST['manager_source'] ?? null;
@@ -75,17 +74,20 @@ try {
     $criteria = PluginProvconnectDevices::criteria($entity);
     $connection = PluginProvconnectConfig::load();
     $scope = hash('sha256', serialize([$entity, Session::getLoginUserID(), $_SESSION['glpilanguage'] ?? '', $connection, $criteria]));
-    $storage = new FilesystemAdapter('provconnect_matching', 0, GLPI_CACHE_DIR);
-    $matchingPage = new PluginProvconnectMatchingpage(new Psr16Cache($storage));
-    $pages = $matchingPage->load($scope, $query, static function () use ($entity, $applied, $manual, $statusChange, $connection, $storage): array {
+    $storage = new FilesystemAdapter('provconnect_matching_selection', 0, GLPI_CACHE_DIR);
+    $cache = new Psr16Cache($storage);
+    $results = $isPost || ($_GET['refresh'] ?? null) === '1' ? null : $cache->get($scope);
+    if ($results === null) {
         $rows = PluginProvconnectDevices::list($applied, $manual, $statusChange);
         $computers = PluginProvconnectDevices::computers($entity);
         if ($connection !== PluginProvconnectConfig::load()) {
             throw new PluginProvconnectException(__('The configured manager changed during retrieval. Reload the page and try again.', 'provconnect'));
         }
         $storage->prune();
-        return [$rows, $computers];
-    }, $isPost || ($_GET['refresh'] ?? null) === '1');
+        $cache->set($scope, [$rows, $computers], 120);
+    } else {
+        [$rows, $computers] = $results;
+    }
 } catch (InvalidArgumentException|PluginProvconnectException $exception) {
     $error = $exception->getMessage();
 } catch (Throwable $exception) {
@@ -94,21 +96,34 @@ try {
 }
 $entityName = Dropdown::getDropdownName('glpi_entities', $entity);
 $computerFormUrl = Computer::getFormURL();
-$query['page'] = $pages['devices']['current'] ?? 1;
-$query['computer_page'] = $pages['computers']['current'] ?? 1;
 $formUrl = 'devices.php?' . http_build_query($query);
-$pagination = static function (array $page, string $parameter) use ($query): array {
-    $current = $page['current'];
-    $page['previous_url'] = $current > 1 ? 'devices.php?' . http_build_query(array_replace($query, [$parameter => $current - 1])) : '';
-    $page['next_url'] = $current < $page['pages'] ? 'devices.php?' . http_build_query(array_replace($query, [$parameter => $current + 1])) : '';
-    unset($page['items']);
-    return $page;
-};
-$statusMessage = __('Preview only. Associations have not been changed.', 'provconnect');
+$statusCounts = array_count_values(array_column($rows, 'status'));
+$matchCount = count(PluginProvconnectDeviceview::rows($rows, $search, $statuses, $sort));
+$deviceChoices = PluginProvconnectDeviceview::rows($rows, '', PluginProvconnectDeviceview::STATUSES, $sort);
+$requestedDevice = is_string($_GET['selected_device'] ?? null) ? $_GET['selected_device'] : '';
+$selectedGuid = $manual['guid'] ?? $statusChange['guid'] ?? $requestedDevice;
+$selected = null;
+if ($isPost && $selectedGuid !== '') {
+    $selectedIndex = array_search($selectedGuid, array_column($rows, 'guid'), true);
+    if ($selectedIndex !== false) {
+        $selected = $rows[$selectedIndex];
+    }
+}
+foreach ($deviceChoices as &$device) {
+    $device['actions'] = PluginProvconnectDeviceview::actions($device);
+    $device['search_text'] = PluginProvconnectDeviceview::searchText($device);
+}
+unset($device);
+usort($computers, static function (array $left, array $right): int {
+    return strnatcasecmp($left['name'], $right['name']) ?: ((int) $left['id'] <=> (int) $right['id']);
+});
+$statusMessage = '';
 if ($applied) {
-    $statusMessage = __('Automatic matching completed. See each result below.', 'provconnect');
-} elseif ($manual !== null) {
-    $statusMessage = __('Manual matching completed. See the selected device below.', 'provconnect');
+    $statusMessage = __('Automatic matching completed.', 'provconnect');
+} elseif ($manual !== null && $error === '') {
+    $statusMessage = ($selected['status'] ?? null) === 'Linked'
+        ? __('Manual association saved.', 'provconnect')
+        : __('Manual association was not saved. Check the selected device.', 'provconnect');
 } elseif ($statusChange !== null && $error === '') {
     $messages = [
         'unlink_and_exclude' => __('Device unlinked and excluded from automatic matching.', 'provconnect'),
@@ -117,19 +132,23 @@ if ($applied) {
     ];
     $statusMessage = $messages[$statusChange['action']];
 }
+$scriptUrl = version_compare(GLPI_VERSION, '11.0', '<') ? '../public/js/device-matching.js' : '../js/device-matching.js';
+$scriptVersion = substr(hash_file('sha256', __DIR__ . '/../public/js/device-matching.js'), 0, 12);
 Html::header(__('Device matching', 'provconnect'), $_SERVER['PHP_SELF'], 'config', 'plugins');
 TemplateRenderer::getInstance()->display('@provconnect/devices.html.twig', [
-    'rows' => $pages['devices']['items'] ?? [], 'computers' => $pages['computers']['items'] ?? [], 'criteria' => $criteria,
+    'rows' => $deviceChoices, 'computers' => $computers, 'criteria' => $criteria, 'selected_guid' => $selectedGuid,
+    'keep_selection' => $selected !== null,
     'error' => $error, 'notice' => $notice, 'status_message' => $statusMessage,
-    'device_pagination' => isset($pages['devices']) ? $pagination($pages['devices'], 'page') : [],
-    'computer_pagination' => isset($pages['computers']) ? $pagination($pages['computers'], 'computer_page') : [],
+    'match_count' => $matchCount, 'total_count' => count($rows), 'status_counts' => $statusCounts,
+    'hostname_counts' => array_count_values(array_column($rows, 'hostname')),
     'refresh_url' => $formUrl . '&refresh=1', 'entity' => $entity,
     'entity_name' => $entityName, 'computer_form_url' => $computerFormUrl,
     'form_url' => $formUrl, 'search' => $search, 'computer_search' => $computerSearch,
-    'status' => $status, 'sort' => $sort, 'can_update' => Session::haveRight('computer', UPDATE),
-    'manager_source' => hash('sha256', PluginProvconnectConfig::load()['server_url']),
-    'fields' => PluginProvconnectIdentification::FIELDS,
-    'statuses' => PluginProvconnectDeviceview::STATUSES, 'sorts' => PluginProvconnectDeviceview::SORTS,
+    'selected_statuses' => $statuses, 'sort' => $sort, 'can_update' => Session::haveRight('computer', UPDATE),
+    'manager_source' => hash('sha256', $connection['server_url']),
+    'fields' => PluginProvconnectIdentification::FIELDS, 'status_descriptions' => PluginProvconnectDeviceview::statusDescriptions(),
+    'show_manual_association' => $manual !== null || $statusChange !== null,
+    'matching_script_url' => $scriptUrl . '?v=' . $scriptVersion,
     'needs_csrf_token' => version_compare(GLPI_VERSION, '12.0', '<'),
 ]);
 Html::footer();

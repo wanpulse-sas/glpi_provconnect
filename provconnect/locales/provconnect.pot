@@ -7,6 +7,9 @@ msgstr ""
 msgid "A legacy identifier exists. Run automatic matching to verify its manager association."
 msgstr ""
 
+msgid "A unique GLPI computer is ready to be associated."
+msgstr ""
+
 msgid "A valid HTTPS Manager URL is required."
 msgstr ""
 
@@ -25,9 +28,6 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-msgid "Agent identifier"
-msgstr ""
-
 msgid "Agent identifier:"
 msgstr ""
 
@@ -37,9 +37,6 @@ msgstr ""
 msgid "All selected identification fields match uniquely."
 msgstr ""
 
-msgid "All statuses"
-msgstr ""
-
 msgid "Allow automatic matching"
 msgstr ""
 
@@ -47,6 +44,9 @@ msgid "Ambiguous"
 msgstr ""
 
 msgid "An earlier selection is active in this entity. Save this rule to use the shared actions."
+msgstr ""
+
+msgid "An existing association or a failed update needs review."
 msgstr ""
 
 msgid "Another device matching run is already in progress."
@@ -59,6 +59,9 @@ msgid "Another inventory import is running."
 msgstr ""
 
 msgid "Another synchronization is updating this computer. Refresh and try again."
+msgstr ""
+
+msgid "Association options"
 msgstr ""
 
 msgid "Association unavailable for the configured manager"
@@ -76,19 +79,34 @@ msgstr ""
 msgid "Automatic identification settings saved. Existing associations are preserved."
 msgstr ""
 
-msgid "Automatic matching completed. See each result below."
+msgid "Automatic matching completed."
+msgstr ""
+
+msgid "Automatic matching for all devices"
+msgstr ""
+
+msgid "Automatic matching for this device"
 msgstr ""
 
 msgid "Automatic matching is allowed for this device again."
 msgstr ""
 
+msgid "Automatic matching is disabled for this device."
+msgstr ""
+
+msgid "Automatic matching processes all devices in scope."
+msgstr ""
+
 msgid "Automatically match existing computers"
 msgstr ""
 
-msgid "BIOS serial"
+msgid "BIOS serial number"
 msgstr ""
 
-msgid "BIOS serial number"
+msgid "Choose a ProvConnect device first."
+msgstr ""
+
+msgid "Choose a ProvConnect device, then select its GLPI computer and save the association."
 msgstr ""
 
 msgid "Choose a computer"
@@ -103,7 +121,7 @@ msgstr ""
 msgid "Choose an existing computer in the active entity."
 msgstr ""
 
-msgid "Clear searches and filters"
+msgid "Choose the GLPI computer to associate"
 msgstr ""
 
 msgid "Computer identification changed during synchronization."
@@ -142,9 +160,6 @@ msgstr ""
 msgid "Created: %d. Resolved: %d. Skipped or failed: %d. See the ProvConnect log for failures."
 msgstr ""
 
-msgid "Details"
-msgstr ""
-
 msgid "Device excluded from automatic matching."
 msgstr ""
 
@@ -157,10 +172,10 @@ msgstr ""
 msgid "Device retrieval timed out. No associations were changed."
 msgstr ""
 
-msgid "Device search and status also filter the results table below. Ready devices appear first, then names A–Z within each status. Automatic matching processes all devices."
+msgid "Device unlinked and excluded from automatic matching."
 msgstr ""
 
-msgid "Device unlinked and excluded from automatic matching."
+msgid "Devices matching the filters"
 msgstr ""
 
 msgid "Disconnect"
@@ -211,16 +226,10 @@ msgstr ""
 msgid "Existing association."
 msgstr ""
 
-msgid "Existing associations take priority. Every selected identification field must match for a new automatic association. Missing values and ambiguous results stay unlinked. IP addresses are informational."
-msgstr ""
-
 msgid "Existing computers are linked using the matching criteria. New computers receive the technical inventory available in ProvConnect."
 msgstr ""
 
 msgid "GLPI computer"
-msgstr ""
-
-msgid "GLPI computer choices"
 msgstr ""
 
 msgid "GLPI encryption key support"
@@ -233,12 +242,6 @@ msgid "GLPI webhook URL reachable from the Manager"
 msgstr ""
 
 msgid "HTTPS URL required"
-msgstr ""
-
-msgid "Hostname"
-msgstr ""
-
-msgid "IP address"
 msgstr ""
 
 msgid "Incident #"
@@ -283,9 +286,6 @@ msgstr ""
 msgid "Leave this field blank to keep the saved key."
 msgstr ""
 
-msgid "Link selected devices"
-msgstr ""
-
 msgid "Linked"
 msgstr ""
 
@@ -301,19 +301,16 @@ msgstr ""
 msgid "Manual association"
 msgstr ""
 
+msgid "Manual association saved."
+msgstr ""
+
+msgid "Manual association was not saved. Check the selected device."
+msgstr ""
+
 msgid "Manual association."
 msgstr ""
 
 msgid "Manual association. Replaced the association from the previous manager."
-msgstr ""
-
-msgid "Manual linking bypasses identification criteria. Existing associations are preserved unless you explicitly replace a previous manager link."
-msgstr ""
-
-msgid "Manual matching completed. See the selected device below."
-msgstr ""
-
-msgid "Manual matching processed. Check the selected device result below."
 msgstr ""
 
 msgid "Matching status"
@@ -346,10 +343,13 @@ msgstr ""
 msgid "More than one computer has this agent identifier."
 msgstr ""
 
-msgid "Next"
+msgid "No API key saved"
 msgstr ""
 
-msgid "No API key saved"
+msgid "No GLPI computer matches the selected identification criteria."
+msgstr ""
+
+msgid "No GLPI computers match this search."
 msgstr ""
 
 msgid "No computer satisfies every selected criterion in this entity."
@@ -370,31 +370,13 @@ msgstr ""
 msgid "Open in ProvConnect (new tab)"
 msgstr ""
 
-msgid "Order devices"
-msgstr ""
-
-msgid "Page %1$d of %2$d"
-msgstr ""
-
 msgid "Potential matches first, then name"
-msgstr ""
-
-msgid "Preview only. Associations have not been changed."
-msgstr ""
-
-msgid "Previous"
 msgstr ""
 
 msgid "ProvConnect association"
 msgstr ""
 
 msgid "ProvConnect device"
-msgstr ""
-
-msgid "ProvConnect device pages"
-msgstr ""
-
-msgid "ProvConnect devices and their GLPI matching results"
 msgstr ""
 
 msgid "ProvConnect incident #%d"
@@ -451,6 +433,9 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
+msgid "Save association"
+msgstr ""
+
 msgid "Save identification settings"
 msgstr ""
 
@@ -472,16 +457,10 @@ msgstr ""
 msgid "Search computer name in this entity"
 msgstr ""
 
-msgid "Search each side, update the choices, then select the device and computer to link."
-msgstr ""
-
 msgid "Search name, IP, MAC, BIOS serial or identifier"
 msgstr ""
 
-msgid "Select GLPI computer (%d choices)"
-msgstr ""
-
-msgid "Select ProvConnect device (%d choices)"
+msgid "Select at least one matching status to show devices."
 msgstr ""
 
 msgid "Select at least one supported identification field."
@@ -490,10 +469,7 @@ msgstr ""
 msgid "Server URL"
 msgstr ""
 
-msgid "Showing %1$d–%2$d of %3$d matching ProvConnect devices."
-msgstr ""
-
-msgid "Status"
+msgid "Several devices or computers satisfy the identification criteria."
 msgstr ""
 
 msgid "Synchronize now"
@@ -598,6 +574,12 @@ msgstr ""
 msgid "This computer is linked to a different device or manager. Only links from a previous manager can be replaced with the replacement checkbox."
 msgstr ""
 
+msgid "This device already has an association. Review its status and available actions."
+msgstr ""
+
+msgid "This device is already associated with a GLPI computer."
+msgstr ""
+
 msgid "This device list exceeds the 10,000-device interactive limit. No associations were changed."
 msgstr ""
 
@@ -680,9 +662,6 @@ msgid "Update ProvConnect Manager to edit shared monitoring actions."
 msgstr ""
 
 msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
-msgstr ""
-
-msgid "Update choices"
 msgstr ""
 
 msgid "User API key"
