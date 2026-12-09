@@ -20,7 +20,7 @@ $default = PluginProvconnectDeviceview::selectedStatuses(null, false);
 $sorted = PluginProvconnectDeviceview::rows($rows, '', $all, 'potential');
 $expect(array_column($sorted, 'hostname') === ['Alpha', 'beta', 'duplicate', 'collision', 'other', 'excluded', 'zulu']);
 $expect(array_column(PluginProvconnectDeviceview::rows($rows, '', $all, 'name'), 'hostname') === ['Alpha', 'beta', 'collision', 'duplicate', 'excluded', 'other', 'zulu']);
-$expect(array_column(PluginProvconnectDeviceview::rows($rows, '', $default, 'potential'), 'status') === ['Ambiguous', 'Conflict', 'Unmatched']);
+$expect(array_column(PluginProvconnectDeviceview::rows($rows, '', $default, 'potential'), 'status') === ['Ready', 'Ready', 'Ambiguous', 'Conflict']);
 $expect(PluginProvconnectDeviceview::selectedStatuses(null, true) === []);
 $expect(PluginProvconnectDeviceview::selectedStatuses(['Linked', 'invalid', 'Linked', 'Ready'], true) === ['Ready', 'Linked']);
 $expect(PluginProvconnectDeviceview::selectedStatuses('Linked', false) === ['Linked']);

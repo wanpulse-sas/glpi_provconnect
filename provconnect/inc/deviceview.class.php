@@ -4,7 +4,7 @@
 final class PluginProvconnectDeviceview
 {
     public const STATUSES = ['Ready', 'Ambiguous', 'Conflict', 'Unmatched', 'Excluded', 'Linked'];
-    public const DEFAULT_STATUSES = ['Unmatched', 'Ambiguous', 'Conflict'];
+    public const DEFAULT_STATUSES = ['Ready', 'Ambiguous', 'Conflict'];
     public const SORTS = ['potential' => 'Potential matches first, then name', 'name' => 'Device name (A–Z)'];
 
     public static function statusDescriptions(): array

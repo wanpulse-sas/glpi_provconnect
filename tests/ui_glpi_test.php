@@ -103,7 +103,7 @@ try {
         }
     }
     sort($checked);
-    if ($checkboxes->length !== 6 || $checked !== ['Ambiguous', 'Conflict', 'Unmatched']
+    if ($checkboxes->length !== 6 || $checked !== ['Ambiguous', 'Conflict', 'Ready']
         || $xpath->query('//table | //form[@method="get"]')->length !== 0
         || $xpath->query('//select[@id="manual-device" and @form="manual-association"]/option[@selected and @value="linked" and @data-actions="unlink_and_exclude"]')->length !== 1
         || $xpath->query('//button[@form="manual-association" and @data-matching-action and @formnovalidate]')->length !== 3
