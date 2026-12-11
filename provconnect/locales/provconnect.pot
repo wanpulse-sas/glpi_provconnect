@@ -199,9 +199,6 @@ msgstr ""
 msgid "Enter the API key again when changing the server URL or username."
 msgstr ""
 
-msgid "Enter the API key for this ProvConnect username."
-msgstr ""
-
 msgid "Enter the ProvConnect username that owns the API key (without a colon)."
 msgstr ""
 
@@ -451,7 +448,7 @@ msgstr ""
 msgid "Saving applies this policy to the active GLPI entity. Ambiguous and partial matches require manual association."
 msgstr ""
 
-msgid "Saving registers the HTTPS webhook with a Manager administrator API key."
+msgid "Saving checks the superadmin requirement and registers the HTTPS webhook."
 msgstr ""
 
 msgid "Search computer name in this entity"
@@ -664,10 +661,16 @@ msgstr ""
 msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
 msgstr ""
 
+msgid "Use the username and API key of a ProVConnect Manager account with the superadmin profile."
+msgstr ""
+
 msgid "User API key"
 msgstr ""
 
 msgid "Waiting for a successful delivery."
+msgstr ""
+
+msgid "Webhook access denied. Use a ProVConnect Manager superadmin account. If the account already has that profile, check the Manager API access policy."
 msgstr ""
 
 msgid "Webhook status"

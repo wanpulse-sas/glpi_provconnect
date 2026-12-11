@@ -131,6 +131,18 @@ rejects(array_replace($settings, ['api_key' => '']), 'Reject missing credential'
 rejects(array_replace($settings, ['api_key' => "key\r\nextra"]), 'Reject credential control characters');
 rejects(array_replace($settings, ['server_url' => 'http://host.docker.internal:8081', 'allow_http' => true]), 'Reject HTTP even if a legacy setting requests it');
 
+$statusResult = new ReflectionMethod(PluginProvconnectConnection::class, 'statusResult');
+$webhookDenied = $statusResult->invoke(null, 403, true);
+check(
+    !$webhookDenied['ok'] && str_contains($webhookDenied['message'], 'ProVConnect Manager superadmin'),
+    'Explain the superadmin requirement when webhook access is denied',
+);
+$apiDenied = $statusResult->invoke(null, 403);
+check(
+    !$apiDenied['ok'] && !str_contains($apiDenied['message'], 'superadmin'),
+    'Retain the general permissions message for other API routes',
+);
+
 PluginProvconnectConfig::save($settings);
 $stored = PluginProvconnectConfig::load();
 check($stored['api_key'] !== $settings['api_key'], 'Store encrypted credential');

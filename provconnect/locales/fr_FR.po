@@ -199,9 +199,6 @@ msgstr "Saisissez une URL HTTPS de webhook accessible depuis le Manager."
 msgid "Enter the API key again when changing the server URL or username."
 msgstr "Saisissez à nouveau la clé API lorsque l’URL du serveur ou l’utilisateur change."
 
-msgid "Enter the API key for this ProvConnect username."
-msgstr "Saisissez la clé API de cet utilisateur ProvConnect."
-
 msgid "Enter the ProvConnect username that owns the API key (without a colon)."
 msgstr "Saisissez l’utilisateur ProvConnect propriétaire de la clé API, sans deux-points."
 
@@ -451,8 +448,8 @@ msgstr "Les critères de rapprochement enregistrés sont invalides. Enregistrez 
 msgid "Saving applies this policy to the active GLPI entity. Ambiguous and partial matches require manual association."
 msgstr "L’enregistrement applique cette règle à l’entité GLPI active. Les correspondances ambiguës ou partielles nécessitent une association manuelle."
 
-msgid "Saving registers the HTTPS webhook with a Manager administrator API key."
-msgstr "L’enregistrement inscrit le webhook HTTPS à l’aide de la clé API d’un administrateur du Manager."
+msgid "Saving checks the superadmin requirement and registers the HTTPS webhook."
+msgstr "L’enregistrement vérifie que le compte dispose du profil superadmin et inscrit le webhook HTTPS."
 
 msgid "Search computer name in this entity"
 msgstr "Rechercher un nom d’ordinateur dans cette entité"
@@ -664,11 +661,17 @@ msgstr "Mettez à jour le gestionnaire ProvConnect pour modifier les actions de 
 msgid "Update and enable the proVconnect plugin in Setup > Plugins first."
 msgstr "Mettez d’abord à jour et activez le plugin proVconnect dans Configuration > Plugins."
 
+msgid "Use the username and API key of a ProVConnect Manager account with the superadmin profile."
+msgstr "Utilisez le nom d’utilisateur et la clé API d’un compte ProVConnect Manager disposant du profil superadmin."
+
 msgid "User API key"
 msgstr "Clé API utilisateur"
 
 msgid "Waiting for a successful delivery."
 msgstr "En attente d’une réception réussie."
+
+msgid "Webhook access denied. Use a ProVConnect Manager superadmin account. If the account already has that profile, check the Manager API access policy."
+msgstr "Accès au webhook refusé. Utilisez un compte ProVConnect Manager disposant du profil superadmin. Si le compte dispose déjà de ce profil, vérifiez la politique d’accès API du Manager."
 
 msgid "Webhook status"
 msgstr "État du webhook"

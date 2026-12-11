@@ -6,9 +6,11 @@ class PluginProvconnectException extends RuntimeException {}
 /** Server-side ProvConnect API client. Credentials never enter URLs or diagnostics. */
 final class PluginProvconnectConnection
 {
+    private const WEBHOOK_ROUTE = '/api/v1/glpi/webhook';
+
     public static function configureWebhook(array $settings, array $payload): void
     {
-        self::integrationRequest($settings, '/api/v1/glpi/webhook', $payload);
+        self::integrationRequest($settings, self::WEBHOOK_ROUTE, $payload);
     }
 
     public static function updateMonitoringRule(array $settings, array $actions): void
@@ -32,8 +34,12 @@ final class PluginProvconnectConnection
     {
         $response = self::request($settings, $path, false, 10, $payload);
         $accepted = $payload === null ? [200, 204] : [200, 201, 204];
-        if ($response['error'] !== 0 || !in_array($response['status'], $accepted, true)) {
-            throw new PluginProvconnectException($response['error'] !== 0 ? self::transportError($response['error']) : self::statusResult($response['status'])['message']);
+        if ($response['error'] !== 0) {
+            throw new PluginProvconnectException(self::transportError($response['error']));
+        }
+        if (!in_array($response['status'], $accepted, true)) {
+            $result = self::statusResult($response['status'], isWebhookRequest: $path === self::WEBHOOK_ROUTE);
+            throw new PluginProvconnectException($result['message']);
         }
         return $response['body'] === '' ? [] : json_decode($response['body'], true, 24, JSON_THROW_ON_ERROR);
     }
@@ -466,7 +472,7 @@ final class PluginProvconnectConnection
         }
     }
 
-    private static function statusResult(int $status): array
+    private static function statusResult(int $status, bool $isWebhookRequest = false): array
     {
         if ($status === 200 || $status === 204) {
             return ['ok' => true, 'message' => __('The API endpoint accepted the connection. This does not verify device or monitoring permissions.', 'provconnect')];
@@ -476,7 +482,9 @@ final class PluginProvconnectConnection
                 $message = __('Authentication failed. Check the username and its user API key.', 'provconnect');
                 break;
             case 403:
-                $message = __('Access denied. Check the account permissions and API access policy.', 'provconnect');
+                $message = $isWebhookRequest
+                    ? __('Webhook access denied. Use a ProVConnect Manager superadmin account. If the account already has that profile, check the Manager API access policy.', 'provconnect')
+                    : __('Access denied. Check the account permissions and API access policy.', 'provconnect');
                 break;
             case 404:
                 $message = __('API endpoint not found. Enter the manager base URL without /api.', 'provconnect');
