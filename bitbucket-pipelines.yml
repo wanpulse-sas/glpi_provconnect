@@ -1,0 +1,96 @@
+image: atlassian/default-image:5
+
+clone:
+  depth: full
+
+options:
+  runtime:
+    cloud:
+      version: "3"
+
+definitions:
+  services:
+    docker:
+      memory: 6144
+  steps:
+    - step: &profile
+        name: Validate plugin metadata and CI
+        script:
+          - |
+            set -eu
+            profile=$(python3 ci/validation.py)
+            echo "Validation profile: $profile"
+            case "$profile" in
+              legacy) python3 -B ci/test_github.py MirrorTest ;;
+              full) python3 -B -m unittest discover -s ci ;;
+              *) exit 1 ;;
+            esac
+            echo "GLPI_PROFILE=$profile" >> "$BITBUCKET_PIPELINES_VARIABLES_PATH"
+        output-variables:
+          - GLPI_PROFILE
+    - step: &quality
+        name: Run PHP 8.3 quality checks
+        image: php:8.3-cli-bookworm
+        script:
+          - bash ci/quality.sh
+    - step: &syntax
+        name: Check PHP 7.4 compatibility
+        image: php:7.4-cli
+        script:
+          - find provconnect -name '*.php' -print0 | xargs -0 -n1 php -l
+    - step: &marketplace
+        name: Test GLPI 10, 11 and 12 integration
+        condition:
+          state: GLPI_PROFILE == "full"
+        size: 2x
+        max-time: 25
+        services:
+          - docker
+        script:
+          - bash ci/marketplace.sh
+    - step: &package
+        name: Build plugin package
+        image: php:8.3-cli-bookworm
+        condition:
+          state: GLPI_PROFILE == "full"
+        script:
+          - bash ci/package.sh
+        artifacts:
+          - dist/*
+    - step: &github
+        name: Sync master to GitHub
+        deployment: Production
+        concurrency-group: glpi-github
+        artifacts:
+          download: false
+        script:
+          - python3 ci/github.py sync
+
+pipelines:
+  default:
+    - step: *profile
+    - parallel: &validation
+        steps:
+          - step: *quality
+          - step: *syntax
+          - step: *marketplace
+          - step: *package
+  branches:
+    master:
+      - step: *profile
+      - parallel: *validation
+      - step: *github
+  custom:
+    publish-glpi-release:
+      - variables:
+          - name: RELEASE_VERSION
+            description: "Exact plugin version to publish from validated master (X.Y.Z)"
+      - step: *profile
+      - parallel: *validation
+      - step:
+          <<: *github
+          name: Publish GitHub release
+          artifacts:
+            download: true
+          script:
+            - python3 ci/github.py release
