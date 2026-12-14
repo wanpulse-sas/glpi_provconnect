@@ -7,13 +7,13 @@ Utiliser uniquement Bitbucket pour les push et les pull requests. L’historique
 
 ## Validation
 
-Chaque branche qui contient la CI vérifie la syntaxe du plugin sous PHP 7.4
+Chaque push sur une branche qui contient la CI vérifie la syntaxe du plugin sous PHP 7.4
 et 8.3, la cohérence des métadonnées et le fonctionnement du miroir Git.
 La première étape détermine le profil à partir des fichiers du commit et
 le transmet aux étapes suivantes via `GLPI_PROFILE`.
 
 - Pour la version historique 0.0.1 à quatre fichiers, sans Composer, `tests/`
-  ni `tools/`, les contrôles s’arrêtent là. Bitbucket ignore les étapes
+  ni `tools/`, Bitbucket ignore les étapes
   d’intégration GLPI et de création du paquet. La CI ne démarre aucun service Docker.
   La synchronisation de `master` reste possible.
 - Pour le projet complet, la CI exécute Composer, l’audit, le lint, les tests
@@ -28,6 +28,18 @@ Un paquet peut donc exister même si un contrôle échoue. La synchronisation
 et la publication exigent la réussite de toutes les étapes applicables.
 Deux builds peuvent porter la même version. Identifier chaque artefact par son
 pipeline et son commit.
+
+## SonarQube
+
+À l’ouverture d’une PR et à chaque nouveau push sur sa branche source,
+le pipeline de PR analyse uniquement `provconnect/` dans le projet privé
+`glpi-plugin`. Les tests et le packaging restent dans le pipeline de branche.
+Les variables de workspace `SONAR_HOST_URL` et `SONAR_TOKEN` (sécurisée)
+fournissent l’accès à SonarQube.
+
+Sur `master`, l’analyse met à jour la référence après les contrôles du plugin,
+avant la synchronisation GitHub. Les deux analyses attendent le résultat de la
+Quality Gate. Une PR et sa branche ont donc deux résultats distincts à vérifier.
 
 ## Synchronisation
 

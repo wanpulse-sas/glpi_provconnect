@@ -57,6 +57,25 @@ definitions:
           - bash ci/package.sh
         artifacts:
           - dist/*
+    - step: &sonar
+        name: Analyze plugin with SonarQube
+        image: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+        artifacts:
+          download: false
+        script:
+          - |
+            set -eu
+            : "${SONAR_HOST_URL:?Missing SonarQube URL}" "${SONAR_TOKEN:?Missing SonarQube token}"
+            if [ -n "${BITBUCKET_PR_ID:-}" ]; then
+              set -- "-Dsonar.pullrequest.key=$BITBUCKET_PR_ID" \
+                "-Dsonar.pullrequest.branch=$BITBUCKET_BRANCH" \
+                "-Dsonar.pullrequest.base=${BITBUCKET_PR_DESTINATION_BRANCH:?Missing pull request target}"
+            else
+              test "$BITBUCKET_BRANCH" = master
+              set -- "-Dsonar.branch.name=master"
+            fi
+            sonar-scanner -Dsonar.projectKey=glpi-plugin -Dsonar.sources=provconnect \
+              -Dsonar.qualitygate.wait=true "-Dsonar.scm.revision=$BITBUCKET_COMMIT" "$@"
     - step: &github
         name: Sync master to GitHub
         deployment: Production
@@ -75,10 +94,14 @@ pipelines:
           - step: *syntax
           - step: *marketplace
           - step: *package
+  pull-requests:
+    '**':
+      - step: *sonar
   branches:
     master:
       - step: *profile
       - parallel: *validation
+      - step: *sonar
       - step: *github
   custom:
     publish-glpi-release:
