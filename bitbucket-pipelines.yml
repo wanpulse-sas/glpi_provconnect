@@ -60,6 +60,12 @@ definitions:
     - step: &sonar
         name: Analyze plugin with SonarQube
         image: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+        # WanPulse network access requires the dedicated Atlassian IP ranges.
+        size: 4x
+        runtime:
+          cloud:
+            version: "3"
+            atlassian-ip-ranges: true
         artifacts:
           download: false
         script:
